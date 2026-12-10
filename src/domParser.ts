@@ -16,7 +16,9 @@ export interface EntityInfo {
 }
 
 export type ReadEntity = (
-  base: string, systemID: string, publicId?: string
+  base: string,
+  systemID: string,
+  publicId?: string
 ) => EntityInfo;
 
 export interface ParserOptions {
@@ -158,10 +160,16 @@ export class DomParser {
     this.#parser.on('startDoctypeDecl', (doctypeName, sysid, pubid, hasInternalSubset) => {
       const decl = this.#parser?.opts.systemEntity ?
         new dom.DoctypeDecl( // Don't leave sysid in place if we're replacing
-          doctypeName, undefined, undefined, hasInternalSubset
+          doctypeName,
+          undefined,
+          undefined,
+          hasInternalSubset
         ) :
         new dom.DoctypeDecl(
-          doctypeName, sysid, pubid, hasInternalSubset
+          doctypeName,
+          sysid,
+          pubid,
+          hasInternalSubset
         );
       this.#cur.add(decl);
       this.#cur = decl;

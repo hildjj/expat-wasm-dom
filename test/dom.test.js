@@ -1,0 +1,223 @@
+import {dom} from '../lib/index.js';
+import test from 'node:test';
+import util from 'node:util';
+
+test('Element', t => {
+  const e = new dom.Element('foo');
+  t.assert.ok(e);
+  t.assert.equal(e.toString(), '<foo/>');
+  const attr = e.setAttribute('a', 'b');
+  t.assert.equal(attr.toString(), ' a="b"');
+  t.assert.equal(e.toString(), '<foo a="b"/>');
+  t.assert.equal(e.attr('a'), 'b');
+  e.setAttribute('a', 'c');
+  t.assert.equal(e.toString(), '<foo a="c"/>');
+  e.setAttribute({local: 'b', prefix: 'c', ns: 'urn:c'}, 'd');
+  t.assert.equal(e.toString(), '<foo a="c" c:b="d"/>');
+  t.assert.equal(e.document, null);
+  t.assert.equal(e.first('/'), null);
+  e.removeAttribute('a');
+  t.assert.equal(e.toString(), '<foo c:b="d"/>');
+  e.removeAttribute({local: 'unknown', ns: 'urn:c'});
+  t.assert.equal(e.toString(), '<foo c:b="d"/>');
+  e.removeAttribute({local: 'b', ns: 'urn:unknown'});
+  t.assert.equal(e.toString(), '<foo c:b="d"/>');
+  e.removeAttribute({local: 'b', ns: 'urn:c'});
+  t.assert.equal(e.toString(), '<foo/>');
+  e.removeAttribute({local: 'unknown', ns: 'urn:c'});
+  t.assert.equal(e.toString(), '<foo/>');
+  t.assert.ok(!e.hasSignificantText());
+
+  const f = new dom.Element('foo', [['a', 'b']]);
+  t.assert.equal(f.toString(), '<foo a="b"/>');
+  const txt = f.add(new dom.Text('hi!'));
+  t.assert.equal(txt.toString(), 'hi!');
+  t.assert.ok(f.hasSignificantText());
+  t.assert.ok(!f.hasElement());
+  t.assert.equal(f.toString({depth: 0}), '<foo a="b">...</foo>');
+  t.assert.notEqual(f.toString({depth: 0, colors: true}), '<foo a="b">...</foo>');
+  t.assert.equal(util.inspect(f, {depth: 0}), '{Element <foo a="b">...</foo>}');
+  t.assert.notEqual(util.inspect(f, {depth: 0, colors: true}), '{Element <foo a="b">...</foo>}');
+
+  f.add(new dom.Element('bar'));
+  t.assert.ok(f.hasElement());
+});
+
+test('escape', t => {
+  const e = new dom.Element({local: 'foo', ns: 'urn:foo', prefix: 'f'}, [
+    [{local: 'a'}, '"\''],
+    [{ns: 'urn:foo', local: 'b', prefix: 'f'}, 'no'],
+  ], [['f', 'urn:foo']]);
+  e.add(new dom.Text('&<>'));
+  const txt = '<f:foo xmlns:f="urn:foo" a="&quot;&apos;" f:b="no">&amp;&lt;></f:foo>';
+  t.assert.equal(e.toString(), txt);
+  t.assert.equal(util.inspect(e), `{Element ${txt}}`);
+  t.assert.equal(e.text(), '&<>');
+  // Iterator
+  const children = [...e];
+  t.assert.equal(children.length, 1);
+  t.assert.ok(children[0] instanceof dom.Text);
+  e.add(new dom.Element('bar').add(new dom.Element('baz')).parent);
+  const baz = e.first('bar/baz');
+  t.assert.equal([...e.descendants()].length, 3);
+  t.assert.ok(baz.text('nope') instanceof dom.Text);
+  const cmt = e.add(new dom.Comment('haha'));
+  t.assert.equal(cmt.toString(), '<!--haha-->');
+  t.assert.equal(cmt.toString({removeComments: true}), '');
+  const cdata = e.add(new dom.CdataSection().add(new dom.Text('nod')).parent);
+  t.assert.equal(cdata.toString(), '<![CDATA[nod]]>');
+  t.assert.equal([...e.descendants()].length, 7);
+  t.assert.equal(e.text(), '&<>nopenod');
+});
+
+test('Node', t => {
+  const d = new dom.Node();
+  t.assert.equal(d.toString(), '');
+});
+
+test('ParentNode', t => {
+  const p = new dom.ParentNode();
+  t.assert.throws(() => p.text('foo'));
+  t.assert.equal(p.toString({depth: null}), '');
+
+  // Coalescing text nodes
+  const e = new dom.Element('baz');
+  e.add(new dom.Text('foo'));
+  e.add(new dom.Text('bar'));
+  t.assert.equal(e.text(), 'foobar');
+  t.assert.equal(e.children.length, 1);
+});
+
+test('Document', t => {
+  const doc = new dom.Document();
+  doc.add(new dom.Element('foo'));
+
+  t.assert.deepEqual(doc.get('/'), [doc]);
+  t.assert.deepEqual(doc.first('/'), doc);
+  t.assert.deepEqual(doc.first('/', doc), doc);
+  t.assert.deepEqual(doc.first('/', doc.root), doc);
+});
+
+test('Attribute', t => {
+  const a = new dom.Attribute('foo', 'bar');
+  t.assert.equal(a.text(), 'bar');
+  t.assert.equal(a.text('boo'), a);
+  t.assert.equal(a.text(), 'boo');
+});
+
+test('Text', t => {
+  const txt = new dom.Text('some text');
+  t.assert.equal(txt.text(), 'some text');
+  t.assert.equal(txt.text('bar'), txt);
+  t.assert.equal(txt.text(), 'bar');
+});
+
+test('DoctypeDecl', t => {
+  let d = new dom.DoctypeDecl('foo', 's', 'p');
+  t.assert.equal(d.toString(), '<!DOCTYPE foo PUBLIC "p" "s">');
+  d = new dom.DoctypeDecl('foo', 's');
+  t.assert.equal(d.toString(), '<!DOCTYPE foo SYSTEM "s">');
+});
+
+test('EntityDecl', t => {
+  let e = new dom.EntityDecl('foo', false, 'bar');
+  t.assert.equal(e.toString(), '<!ENTITY foo "bar">');
+  e = new dom.EntityDecl('chap1', false, null, null, 'chap1.xml');
+  t.assert.equal(e.toString(), '<!ENTITY chap1 SYSTEM "chap1.xml">');
+  e = new dom.EntityDecl('foo', null, null, null, null, 'pub');
+  t.assert.equal(e.toString(), '<!ENTITY foo PUBLIC "pub">');
+});
+
+test('NotationDecl', t => {
+  const n = new dom.NotationDecl('foo', null, 'sys');
+  t.assert.equal(n.toString(), '<!NOTATION foo SYSTEM "sys">');
+});
+
+test('ElementDecl', t => {
+  const e = new dom.ElementDecl('foo', {
+    name: 'bar',
+    type: dom.XML_CTYPE_MIXED,
+    quant: dom.XML_CQUANT_REP,
+    children: [
+      {type: dom.XML_CTYPE_ANY, quant: dom.XML_CQUANT_NONE},
+    ],
+  });
+  t.assert.equal(e.toString(), '<!ELEMENT foo (#PCDATA | ANY)*>');
+  t.assert.throws(() => {
+    new dom.ElementDecl('foo', {
+      name: 'bar',
+      type: -1,
+      quant: dom.XML_CQUANT_REP,
+    }).toString();
+  });
+  t.assert.throws(() => {
+    new dom.ElementDecl('foo', {
+      name: 'bar',
+      type: dom.XML_CTYPE_EMPTY,
+      quant: -1,
+    }).toString();
+  });
+});
+
+test('html', t => {
+  const doc = dom.Document.html();
+  const img = doc.root.add(new dom.Element('img', {
+    autoplay: '',
+  }));
+  t.assert.ok(img.document);
+  t.assert.ok(img.html);
+  const a = img.setAttribute('autoplay', 'foo');
+  t.assert.ok(a);
+  t.assert.ok(a.html);
+  t.assert.equal(doc.toString(), '<!DOCTYPE html><html><img autoplay></html>');
+  img.add(new dom.Element('br'));
+  t.assert.throws(() => doc.toString());
+});
+
+test('compare attributes', t => {
+  const col = new Intl.Collator();
+  const foo = new dom.Attribute('foo', 'bar');
+  const bar = new dom.Attribute('boo', 'bar');
+  const foo_a = new dom.Attribute({ns: 'urn:a', local: 'foo', prefix: 'a'}, 'bar');
+  const foo_b = new dom.Attribute({ns: 'urn:b', local: 'foo', prefix: 'b'}, 'bar');
+
+  t.assert.equal(dom.Attribute.compare(foo, bar, col), 1);
+  t.assert.equal(dom.Attribute.compare(bar, foo, col), -1);
+  t.assert.equal(dom.Attribute.compare(foo, foo, col), 0);
+  t.assert.equal(dom.Attribute.compare(foo, foo_a, col), 1);
+  t.assert.equal(dom.Attribute.compare(foo_a, foo, col), -1);
+  t.assert.equal(dom.Attribute.compare(foo_a, foo_a, col), 0);
+  t.assert.equal(dom.Attribute.compare(foo_a, foo_b, col), -1);
+});
+
+test('compare ns', t => {
+  const col = new Intl.Collator();
+  const foo = new dom.Namespace('foo', 'urn:b');
+  const bar = new dom.Namespace('boo', 'urn:a');
+  const baz = new dom.Namespace('', 'urn:c');
+
+  t.assert.equal(dom.Namespace.compare(foo, bar, col), 1);
+  t.assert.equal(dom.Namespace.compare(bar, foo, col), -1);
+  t.assert.equal(dom.Namespace.compare(foo, foo, col), 0);
+  t.assert.equal(dom.Namespace.compare(foo, baz, col), 1);
+  t.assert.equal(dom.Namespace.compare(baz, foo, col), -1);
+});
+
+test('toString compressed', t => {
+  const d = new dom.Document();
+  const foo = d.add(new dom.Element('foo'));
+  foo.text('\n\na\n\n');
+  const str = d.toString({compressed: true, colors: false});
+  t.assert.equal(str, '<foo>a</foo>');
+});
+
+test('pretty', t => {
+  const d = new dom.Document();
+  d.add(new dom.Element('foo', {
+    a0123456789001234567890012345678900123456789001234567890: '1',
+    b0123456789001234567890012345678900123456789001234567890: '2',
+  }));
+
+  t.assert.throws(() => d.toString({pretty: true}), {message: 'Pretty printing not supported yet.'});
+  t.assert.throws(() => d.root.toString({pretty: true}), {message: 'Pretty printing not supported yet.'});
+});

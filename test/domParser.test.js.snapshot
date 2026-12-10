@@ -1,0 +1,11 @@
+exports[`dtd 1`] = `
+"<?xml version=\\"1.0\\"?>\\n<!DOCTYPE foo [\\n  <!ENTITY js \\"EcmaScript\\">\\n  <!ENTITY short \\"\\">\\n  <!ENTITY logo SYSTEM \\"images/logo.gif\\" NDATA gif>\\n  <!ENTITY % lists \\"ul | ol\\">\\n  <!NOTATION jpeg PUBLIC \\"JPG 1.0\\">\\n  <!ELEMENT foo (bar+)>\\n  <!ELEMENT bar (#PCDATA)>\\n  <!ELEMENT empty EMPTY>\\n  <!ELEMENT any ANY>\\n  <!ELEMENT parent (empty)>\\n  <!ELEMENT fruit (apple+ | orange?)>\\n  <!ELEMENT fruits (apple,orange)>\\n  <!ATTLIST fruit fruitID ID #REQUIRED>\\n  <!ATTLIST foo\\n    publisher CDATA #IMPLIED\\n    reseller CDATA #FIXED \\"MyStore\\"\\n    ISBN ID #REQUIRED\\n    inPrint (yes|no) \\"yes\\">\\n  <!NOTATION vrml PUBLIC \\"VRML 1.0\\">\\n  <!ATTLIST apple lang NOTATION (vrml) #REQUIRED>\\n]>\\n<foo reseller=\\"MyStore\\" inPrint=\\"yes\\">EcmaScript</foo>"
+`;
+
+exports[`dtd 2`] = `
+"<?xml version=\\"1.0\\"?>\\n<!DOCTYPE foo [\\n  <!ENTITY js \\"EcmaScript\\">\\n  <!ENTITY short \\"\\">\\n  <!ENTITY logo SYSTEM \\"images/logo.gif\\" NDATA gif>\\n  <!ENTITY % lists \\"ul | ol\\">\\n  <!NOTATION jpeg PUBLIC \\"JPG 1.0\\">\\n  <!ELEMENT foo (bar+)>\\n  <!ELEMENT bar (#PCDATA)>\\n  <!ELEMENT empty EMPTY>\\n  <!ELEMENT any ANY>\\n  <!ELEMENT parent (empty)>\\n  <!ELEMENT fruit (apple+ | orange?)>\\n  <!ELEMENT fruits (apple,orange)>\\n  <!ATTLIST fruit fruitID ID #REQUIRED>\\n  <!ATTLIST foo\\n    publisher CDATA #IMPLIED\\n    reseller CDATA #FIXED \\"MyStore\\"\\n    ISBN ID #REQUIRED\\n    inPrint (yes|no) \\"yes\\">\\n  <!NOTATION vrml PUBLIC \\"VRML 1.0\\">\\n  <!ATTLIST apple lang NOTATION (vrml) #REQUIRED>\\n]>\\n<foo reseller=\\"MyStore\\" inPrint=\\"yes\\">&js;</foo>"
+`;
+
+exports[`systemEntity 1`] = `
+"<!DOCTYPE js [<!ENTITY js \\"EcmaScript\\">\\n]>\\n<foo>&js;</foo>\\n"
+`;

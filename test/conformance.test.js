@@ -3,7 +3,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {XmlParser} from 'expat-wasm';
 import fs from 'node:fs';
 import path from 'node:path';
-import test from 'ava';
+import test from 'node:test';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -62,12 +62,12 @@ async function execTests(el, base, t) {
 
       if (reason) {
         const uri = new URL(el.attr('URI'), base);
-        t.throwsAsync(() => parseFile(uri, noNS), undefined, id);
+        await t.assert.rejects(() => parseFile(uri, noNS), undefined, id);
       } else {
         const uri = new URL(el.attr('URI'), base);
         if (el.attr('TYPE') === 'valid') {
           const doc = await parseFile(uri, noNS);
-          t.truthy(doc, id);
+          t.assert.ok(doc, id);
         }
       }
     }

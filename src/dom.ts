@@ -1,9 +1,16 @@
 /* eslint-disable @typescript-eslint/max-params */
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import {
-  ATTRIBUTE, CLASS,
-  type MaybeStylized, type MaybeStylizedSeparated,
-  NAME, PUNCTUATION, TEXT, TOSTRING_OPTS, color, xmlEscape,
+  ATTRIBUTE,
+  CLASS,
+  type MaybeStylized,
+  type MaybeStylizedSeparated,
+  NAME,
+  PUNCTUATION,
+  TEXT,
+  TOSTRING_OPTS,
+  color,
+  xmlEscape,
 } from './colors.js';
 import {XPath, type XPathResult, type XPathResultItem} from './xpath.js';
 import type {InspectContext} from 'node:util';
@@ -1455,6 +1462,7 @@ export class AttlistDecl extends ParentNode {
     if (node instanceof AttributeDecl || !this.parent) {
       return super.add(node);
     }
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     return (this.parent as ParentNode).add(node);
   }
 
