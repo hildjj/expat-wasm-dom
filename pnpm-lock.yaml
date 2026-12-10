@@ -242,7 +242,7 @@ importers:
         specifier: ^15.1.0
         version: 15.1.0
       expat-wasm-dom:
-        specifier: 2.0.3
+        specifier: 2.0.4
         version: link:..
 
 packages:
