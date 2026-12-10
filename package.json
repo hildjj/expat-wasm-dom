@@ -10,7 +10,7 @@
   "scripts": {
     "clean": "rimraf docs lib coverage test/xmlconf",
     "pretest": "npm run grammar && npm run ts -- --inlineSourceMap",
-    "test": "c8 ava test",
+    "test": "c8 node --test test/*.test.js",
     "posttest": "npm run ts",
     "grammar": "peggy -c .peggy.config.js",
     "lint": "eslint",
@@ -38,26 +38,25 @@
   "author": "Joe Hildebrand <joe-github@cursive.net>",
   "license": "MIT",
   "dependencies": {
-    "@cto.af/linewrap": "5.0.0",
-    "expat-wasm": "5.0.0"
+    "@cto.af/linewrap": "5.0.2",
+    "expat-wasm": "5.0.1"
   },
   "devDependencies": {
-    "@cto.af/eslint-config": "7.0.4",
+    "@cto.af/eslint-config": "7.0.6",
     "@cto.af/monopub": "2.0.2",
     "@cto.af/ncurc": "^0.0.3",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "ava": "^8.3.0",
-    "eslint": "^10.14.0",
-    "eslint-plugin-jsdoc": "^65.4.3",
+    "eslint": "^10.16.0",
+    "eslint-plugin-jsdoc": "^65.6.3",
     "peggy": "^5.1.1",
     "rimraf": "^6.1.4",
     "superc8": "^12.7.0",
     "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.74.0"
   },
-  "packageManager": "pnpm@12.17.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22"
   }

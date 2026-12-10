@@ -1,13 +1,19 @@
 import * as grammar from '../lib/xpathPattern3.js';
 import {
-  Attribute, Comment, Document, Element, Node, ParentNode,
+  Attribute,
+  Comment,
+  Document,
+  Element,
+  Node,
+  ParentNode,
 } from './dom.js';
 import assert from 'node:assert/strict';
 import util from 'node:util';
 
 export type OpFunction = (
   i: number,
-  context: Node | Node[], ...others: unknown[]
+  context: Node | Node[],
+  ...others: unknown[]
 ) => XPathResult;
 
 export type Functor = [OpFunction, ...unknown[]];
@@ -212,7 +218,8 @@ export class XPath {
   ): XPathResult {
     return steps.reduce(
       (prevContext, step) => this.#eval(
-        prevContext as Node[], step
+        prevContext as Node[],
+        step
       ),
       this.#eval([context], first)
     );
@@ -337,7 +344,8 @@ export class XPath {
   ): XPathResult {
     return predicates.reduce(
       (prevContext, pred) => this.#eval(
-        prevContext as Node[], pred
+        prevContext as Node[],
+        pred
       ),
       this.#eval([context], expr)
     );
@@ -560,7 +568,8 @@ export class XPath {
       (p, c, i) => {
         const eret = func.call(this, i, c, ...args);
         return p.concat(eret);
-      }, [] as XPathResult
+      },
+      [] as XPathResult
     );
   }
 }
