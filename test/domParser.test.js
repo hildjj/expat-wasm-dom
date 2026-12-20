@@ -156,6 +156,8 @@ test('tagged literal', t => {
   t.assert.equal(d.toString(), '<foo/>');
   d = DomParser.fromString`<foo>${12}</foo${'>'}`;
   t.assert.equal(d.toString(), '<foo>12</foo>');
+  d = DomParser.fromString(`<foo>${12}</foo>`);
+  t.assert.equal(d.toString(), '<foo>12</foo>');
 });
 
 test('systemEntity', t => {

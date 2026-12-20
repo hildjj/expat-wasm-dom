@@ -267,6 +267,12 @@ export class DomParser {
   }
 
   /**
+   * Parse a string as XML.
+   * @param str String to parse.
+   */
+  public static fromString(str: string): Document | undefined;
+
+  /**
    * Process a tagged template literal containing XML. Streams data into the
    * parser per-chunk.
    *
@@ -279,9 +285,17 @@ export class DomParser {
   public static fromString(
     template: string[],
     ...sub: {toString(): string}[]
+  ): Document | undefined;
+  public static fromString(
+    template: string[] | string,
+    ...sub: {toString(): string}[]
   ): Document | undefined {
     const p = new DomParser();
     let last = undefined;
+    if (typeof template === 'string') {
+      template = [template];
+      sub = [];
+    }
     try {
       last = p.parse(template[0], sub.length > 0 ? 0 : 1);
       for (let i = 0; i < sub.length; i++) {
