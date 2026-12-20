@@ -56,7 +56,7 @@ export class DomParser {
   #document = new dom.Document();
   #lastElName: string | null = null;
   #lastError: Error | null = null;
-  #pendingNS: string[][] = [];
+  #pendingNS: dom.NamespaceBinding[] = [];
   #cur: dom.ParentNode = this.#document;
   #parser: XmlParser | null = null;
   #base: string[] = [];
@@ -290,11 +290,11 @@ export class DomParser {
     template: string[] | string,
     ...sub: {toString(): string}[]
   ): dom.Document | undefined {
-    const p = new DomParser();
-    let last = undefined;
     if (typeof template === 'string') {
       return DomParser.parseFull(template);
     }
+    const p = new DomParser();
+    let last = undefined;
     try {
       last = p.parse(template[0], sub.length > 0 ? 0 : 1);
       for (let i = 0; i < sub.length; i++) {

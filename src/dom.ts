@@ -101,6 +101,12 @@ export interface AttributeObject {
 }
 
 /**
+ * Bind a prefix to a URI for this element and its children.
+ * Use the prefix '' for the default namespace.
+ */
+export type NamespaceBinding = [prefix: string, uri: string];
+
+/**
  * The base class for all node types.
  */
 export abstract class Node {
@@ -178,7 +184,7 @@ export abstract class Node {
    */
   public [Symbol.for('nodejs.util.inspect.custom')](depth?: number, options?: InspectContext): string {
     const opts: MaybeStylized = {...options, depth};
-    return `{${color(this.constructor.name, CLASS, opts)} ${this.toString(opts)}}`;
+    return `{${color(this.constructor.name, CLASS, opts)} ${this.toString(opts).trimStart()}}`;
   }
 
   /**
@@ -276,6 +282,18 @@ export abstract class ParentNode extends Node {
     node.parent = this;
     node.document = this.document;
     this.children.push(node);
+
+    // If child node is element, might have namespaces that are already
+    // in scope from this or ancestors.
+    if (node instanceof Element && node.pendingNS) {
+      if (this instanceof Element && this.nsInScope(node.pendingNS)) {
+        node.pendingNS = undefined;
+      }
+      if (node.pendingNS) {
+        node.ns.push(node.pendingNS);
+        node.pendingNS = undefined;
+      }
+    }
     return node;
   }
 
@@ -488,6 +506,7 @@ export class Element extends ParentNode {
   public name: Pieces;
   public att: Attribute[];
   public ns: Namespace[];
+  public pendingNS: Namespace | undefined = undefined;
 
   /**
    * Creates an instance of Element.
@@ -496,13 +515,15 @@ export class Element extends ParentNode {
    * @param attribs List of name/value pairs for attributes, or options
    *   object.
    * @param ns List of prefix/URI pairs for namespaces that are declared in
-   *   this element.
+   *   this element.  You do not need to include a binding for the element's
+   *   namespace unless you're sure you want to declare it here instead of in
+   *   whatever parent this element gets added to.
    * @param doc The document this node belongs to.
    */
   public constructor(
     name: string | Pieces,
     attribs: AttributePair[] | AttributeObject = [],
-    ns: string[][] = [],
+    ns: NamespaceBinding[] = [],
     doc: Document | null = null
   ) {
     super(doc);
@@ -517,6 +538,20 @@ export class Element extends ParentNode {
     this.ns = ns.map(
       ([prefix, uri]) => new Namespace(prefix, uri, this.document)
     );
+
+    // We're going to add a ns here if there isn't one already. This will need
+    // to be cleaned up in ParentNode.add if the parent node already has this
+    // ns in scope.  This is never needed when parsing, since the parser knows
+    // what namespaces are in scope. Hoever, it's needed if we're creating
+    // elements by hand and do not include the namespace in the ns array,
+    // which is completely reasonable.  We don't know the parent node yet,
+    // or we would do the fixup here.
+    if (this.name.ns) {
+      const pending = new Namespace(this.name.prefix ?? '', this.name.ns);
+      if (!this.nsInScope(pending)) {
+        this.pendingNS = pending;
+      }
+    }
   }
 
   public override get document(): Document | null {
@@ -527,6 +562,9 @@ export class Element extends ParentNode {
     super.document = val;
     this.att.forEach(a => (a.document = val));
     this.ns.forEach(a => (a.document = val));
+    if (this.pendingNS) {
+      this.pendingNS.document = val;
+    }
   }
 
   /**
@@ -603,6 +641,26 @@ export class Element extends ParentNode {
   }
 
   /**
+   * Is the given namespace currently in scope in this element or any parent?
+   *
+   * @param ns Namespace.
+   * @returns True if in scope.
+   */
+  public nsInScope(ns: Namespace): boolean {
+    for (
+      // eslint-disable-next-line @typescript-eslint/no-this-alias
+      let parent: Node | null = this;
+      parent instanceof Element;
+      {parent} = parent
+    ) {
+      if (parent.ns.find(n => n.equal(ns))) {
+        return true;
+      }
+    }
+    return Boolean(this.pendingNS?.equal(ns));
+  }
+
+  /**
    * Get or set the text contained in this element.  If setting, replaces
    * all other existing children.
    *
@@ -658,6 +716,9 @@ export class Element extends ParentNode {
 
     ret += color(this.name.local, NAME, options);
     ret += this.ns.map(n => n.toString(options)).join('');
+    if (this.pendingNS) {
+      ret += this.pendingNS.toString(options);
+    }
     ret += this.att.map(a => a.toString(options)).join('');
     if (this.children.length > 0) {
       if (this.html && VOID_ELEMENTS.has(this.name.local)) {
@@ -708,11 +769,15 @@ export class Namespace extends Node {
   /**
    * Creates an instance of Namespace.
    *
-   * @param prefix The prefix.
+   * @param prefix The prefix.  Use '' for no prefix.
    * @param uri The URI.
    * @param doc The document this node belongs to.
    */
-  public constructor(prefix: string, uri: string, doc: Document | null = null) {
+  public constructor(
+    prefix: string,
+    uri: string,
+    doc: Document | null = null
+  ) {
     super(doc);
     this.prefix = prefix;
     this.uri = uri;
@@ -739,6 +804,18 @@ export class Namespace extends Node {
       return 1;
     }
     return collator.compare(a.prefix, b.prefix);
+  }
+
+  /**
+   * Is this namespace declaration equal to another one?
+   *
+   * @param ns The other one.
+   * @returns True if equal.
+   */
+  public equal(ns: Namespace): boolean {
+    return (this === ns) || (
+      (this.prefix === ns.prefix) && (this.uri === ns.uri)
+    );
   }
 
   /**

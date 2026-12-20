@@ -1,4 +1,4 @@
-import {dom} from '../lib/index.js';
+import {NS, dom} from '../lib/index.js';
 import test from 'node:test';
 import util from 'node:util';
 
@@ -209,6 +209,24 @@ test('toString compressed', t => {
   foo.text('\n\na\n\n');
   const str = d.toString({compressed: true, colors: false});
   t.assert.equal(str, '<foo>a</foo>');
+});
+
+test('pendingNS', t => {
+  const e = new dom.Element({local: 'svg', ns: NS.SVG});
+  t.assert.equal(e.toString(), '<svg xmlns="https://www.w3.org/2000/svg"/>');
+  const rect = new dom.Element({local: 'rect', ns: NS.SVG});
+  t.assert.equal(rect.toString(), '<rect xmlns="https://www.w3.org/2000/svg"/>');
+  e.add(rect);
+  t.assert.equal(rect.toString(), '<rect/>');
+
+  const d = new dom.Document();
+  d.add(e);
+  // After fixup, diffferent path.
+  t.assert.equal(e.toString(), '<svg xmlns="https://www.w3.org/2000/svg"><rect/></svg>');
+  const circle = new dom.Element({local: 'circle', ns: NS.SVG});
+  t.assert.equal(circle.toString(), '<circle xmlns="https://www.w3.org/2000/svg"/>');
+  e.add(circle);
+  t.assert.equal(e.toString(), '<svg xmlns="https://www.w3.org/2000/svg"><rect/><circle/></svg>');
 });
 
 test('pretty', t => {
