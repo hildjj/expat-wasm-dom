@@ -254,7 +254,7 @@ export class DomParser {
    */
   public static parseFull(
     txt: string | Buffer | Uint8Array | Uint8ClampedArray,
-    opts: ParserOptions
+    opts?: ParserOptions
   ): dom.Document {
     const p = new DomParser(opts);
     // Useful for debug:
@@ -270,7 +270,7 @@ export class DomParser {
    * Parse a string as XML.
    * @param str String to parse.
    */
-  public static fromString(str: string): Document | undefined;
+  public static fromString(str: string): dom.Document | undefined;
 
   /**
    * Process a tagged template literal containing XML. Streams data into the
@@ -285,16 +285,15 @@ export class DomParser {
   public static fromString(
     template: string[],
     ...sub: {toString(): string}[]
-  ): Document | undefined;
+  ): dom.Document | undefined;
   public static fromString(
     template: string[] | string,
     ...sub: {toString(): string}[]
-  ): Document | undefined {
+  ): dom.Document | undefined {
     const p = new DomParser();
     let last = undefined;
     if (typeof template === 'string') {
-      template = [template];
-      sub = [];
+      return DomParser.parseFull(template);
     }
     try {
       last = p.parse(template[0], sub.length > 0 ? 0 : 1);
@@ -302,7 +301,7 @@ export class DomParser {
         p.parse(String(sub[i]), 0);
         last = p.parse(template[i + 1], (i === sub.length - 1) ? 1 : 0);
       }
-      return last as Document | undefined;
+      return last;
     } finally {
       p.destroy();
     }
