@@ -1,7 +1,7 @@
-import {Option} from 'commander';
+// Hack to get around some issue w/ import type.
+// eslint-disable-next-line no-unused-vars
+import {Command, Option} from 'commander';
 import {Resolver} from './entity.js';
-
-/** @import {Command} from 'commander' */
 
 /**
  * Add a few common options onto an existing commnd, and parse input.
