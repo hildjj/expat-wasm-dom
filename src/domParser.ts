@@ -2,7 +2,7 @@ import * as dom from './dom.js';
 import type {Buffer} from 'node:buffer';
 import {NS} from './ns.js';
 import {XmlParser} from 'expat-wasm';
-import assert from 'node:assert/strict';
+import {assert} from '@cto.af/utils';
 
 /** Encodings that expat supports. */
 export type XML_Encoding = undefined | null | 'US-ASCII' | 'UTF-8' | 'UTF-16' | 'ISO-8859-1';
