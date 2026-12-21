@@ -7,7 +7,7 @@ import {
   Node,
   ParentNode,
 } from './dom.js';
-import assert from 'node:assert/strict';
+import {assert} from '@cto.af/utils';
 import util from 'node:util';
 
 export type OpFunction = (

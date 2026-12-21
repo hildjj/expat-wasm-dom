@@ -2,6 +2,8 @@ packages:
   - .
   - cli
 linkWorkspacePackages: true
+minimumReleaseAgeExclude:
+  - expat-wasm@5.0.2
 overrides:
   minimatch: ~11.0.19
   glob: ~15.0.9

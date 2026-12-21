@@ -192,9 +192,12 @@ importers:
       '@cto.af/linewrap':
         specifier: 5.0.2
         version: 5.0.2
+      '@cto.af/utils':
+        specifier: ^2.0.1
+        version: 2.0.1
       expat-wasm:
-        specifier: 5.0.1
-        version: 5.0.1
+        specifier: 5.0.2
+        version: 5.0.2
     devDependencies:
       '@cto.af/eslint-config':
         specifier: 7.0.6
@@ -215,7 +218,7 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0(supports-color@7.2.0)
       eslint-plugin-jsdoc:
-        specifier: ^65.8.1
+        specifier: ^65.8.2
         version: 65.8.8(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2)
       peggy:
         specifier: ^5.1.1
@@ -365,6 +368,10 @@ packages:
 
   '@cto.af/unicode-trie-runtime@3.2.11':
     resolution: {integrity: sha512-0L7Mcw8xX4IRVjGFal+Qn/tH0aXlXGXTFsvVyAM+XelZbSkcPImPQjz8Cazup+hlrx/3RPhnHbxnMSm90tp8wg==}
+    engines: {node: '>=22'}
+
+  '@cto.af/utils@2.0.1':
+    resolution: {integrity: sha512-xJFFlExeyIiMiUuHYT+u9RGrdVy5IqdUZ0bFSPewS3oCf7E6pgauD3A8ss8XkwAV+izHk1Apac2Pand353hWTQ==}
     engines: {node: '>=22'}
 
   '@decimalturn/toml-patch@3.3.6':
@@ -2066,8 +2073,8 @@ packages:
     resolution: {integrity: sha512-9Be3ZoN4LmYR90tUoVu2te2BsbzHfhJyfEiAVfz7N5/zv+jduIfLrV2xdQXOHbaD6KgpGdO9PRPM1Y4Q9QkPkA==}
     engines: {node: ^18.19.0 || >=20.5.0}
 
-  expat-wasm@5.0.1:
-    resolution: {integrity: sha512-pQwmE44mUygD4rrd+XpfWNQf3SPfQzKwSS2GJycNSf3fjZNDOURon0KvWQuyV+D5yzVre2x7UOimZBivJfOGZQ==}
+  expat-wasm@5.0.2:
+    resolution: {integrity: sha512-St1+qCPVBTXRgYUwAxyi7GYX2Ki/nLV8slLVrf32DW1Tm9COTuPVAq84HbCxo87AWXP67kT2feMyOS4iRD9G1g==}
     engines: {node: '>=22'}
 
   extend@3.0.2:
@@ -3551,6 +3558,8 @@ snapshots:
   '@cto.af/unicode-trie-runtime@3.2.11':
     dependencies:
       fflate: 0.8.4
+
+  '@cto.af/utils@2.0.1': {}
 
   '@decimalturn/toml-patch@3.3.6': {}
 
@@ -5291,7 +5300,7 @@ snapshots:
       strip-final-newline: 4.0.0
       yoctocolors: 2.2.0
 
-  expat-wasm@5.0.1: {}
+  expat-wasm@5.0.2: {}
 
   extend@3.0.2: {}
 
