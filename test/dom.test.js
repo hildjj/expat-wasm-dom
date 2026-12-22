@@ -101,6 +101,18 @@ test('Document', t => {
   t.assert.deepEqual(doc.first('/'), doc);
   t.assert.deepEqual(doc.first('/', doc), doc);
   t.assert.deepEqual(doc.first('/', doc.root), doc);
+
+  const d = new dom.Document();
+  const boo = d.add(doc.el('boo'));
+  const children = boo.add(
+    d.el('a'),
+    d.txt('b'),
+    d.cdata('meh'),
+    d.comment('muh')
+  );
+  t.assert.ok(Array.isArray(children));
+  t.assert.equal(children.length, 4);
+  t.assert.equal(d.toString(), '<boo><a/>b<![CDATA[meh]]><!--muh--></boo>');
 });
 
 test('Attribute', t => {
@@ -122,6 +134,14 @@ test('DoctypeDecl', t => {
   t.assert.equal(d.toString(), '<!DOCTYPE foo PUBLIC "p" "s">');
   d = new dom.DoctypeDecl('foo', 's');
   t.assert.equal(d.toString(), '<!DOCTYPE foo SYSTEM "s">');
+});
+
+test('AttlistDecl', t => {
+  const a = new dom.AttlistDecl('foo');
+  t.assert.throws(() => a.add(
+    new dom.AttlistDecl('bar'),
+    new dom.AttlistDecl('baz')
+  ), {message: 'Add AttlistDecl one at a time.'});
 });
 
 test('EntityDecl', t => {
