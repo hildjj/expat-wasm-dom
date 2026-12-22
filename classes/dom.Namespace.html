@@ -13,16 +13,15 @@
 <h1>Class Namespace</h1></div>
 <section class="tsd-panel tsd-comment">
 <div class="tsd-comment tsd-typography"><p>A prefix/URI combination for a namespace declaration.</p>
-<p>Namespace</p>
 </div></section>
-<section class="tsd-panel tsd-hierarchy" data-refl="286">
+<section class="tsd-panel tsd-hierarchy" data-refl="325">
 <h4>Hierarchy (<a href="../hierarchy.html#dom.Namespace">View Summary</a>)</h4>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><a href="dom.Node.html" class="tsd-signature-type tsd-kind-class">Node</a>
 <ul class="tsd-hierarchy">
 <li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">Namespace</span></li></ul></li></ul></section><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L704">dom.ts:704</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L864">dom.ts:864</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -48,6 +47,7 @@
 <div class="tsd-index-list"><a href="#compare" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>compare</span></a>
 <a href="#escape" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>escape</span></a>
 <a href="#isnode" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Node</span></a>
+<a href="#equal" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>equal</span></a>
 <a href="#first" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>first</span></a>
 <a href="#get" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get</span></a>
 <a href="#text" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>text</span></a>
@@ -60,7 +60,26 @@
 <h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
 <li class="">
-<div class="tsd-signature tsd-anchor-link" id="constructornamespace"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">Namespace</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">prefix</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">uri</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">doc</span><span class="tsd-signature-symbol">?:</span> <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Namespace</a><a href="#constructornamespace" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-signature tsd-anchor-link" id="constructornamespace"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">Namespace</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">pieces</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/dom.NamespacePieces.html" class="tsd-signature-type tsd-kind-interface">NamespacePieces</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">doc</span><span class="tsd-signature-symbol">:</span> <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Namespace</a><a href="#constructornamespace" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Creates an instance of Namespace.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">pieces</span>: <a href="../interfaces/dom.NamespacePieces.html" class="tsd-signature-type tsd-kind-interface">NamespacePieces</a></span>
+<div class="tsd-comment tsd-typography"><p>Name, in parts.  &quot;local&quot; is ignored.  Use {prefix: ''} for
+default.  &quot;ns&quot; is required.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">doc</span>: <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span>
+<div class="tsd-comment tsd-typography"><p>The document this node belongs to.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">Namespace</a></h4><aside class="tsd-sources">
+<p>Overrides <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#constructor">constructor</a></p>
+<ul>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L875">dom.ts:875</a></li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructornamespace-1"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">Namespace</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">prefix</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">uri</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">doc</span><span class="tsd-signature-symbol">:</span> <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Namespace</a><a href="#constructornamespace-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
 <div class="tsd-description">
 <div class="tsd-comment tsd-typography"><p>Creates an instance of Namespace.</p>
 </div>
@@ -68,18 +87,18 @@
 <h4 class="tsd-parameters-title">Parameters</h4>
 <ul class="tsd-parameter-list">
 <li><span><span class="tsd-kind-parameter">prefix</span>: <span class="tsd-signature-type">string</span></span>
-<div class="tsd-comment tsd-typography"><p>The prefix.</p>
+<div class="tsd-comment tsd-typography"><p>The prefix.  Use '' for no prefix.</p>
 </div></li>
 <li><span><span class="tsd-kind-parameter">uri</span>: <span class="tsd-signature-type">string</span></span>
 <div class="tsd-comment tsd-typography"><p>The URI.</p>
 </div></li>
-<li><span><span class="tsd-kind-parameter">doc</span>: <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></span>
+<li><span><span class="tsd-kind-parameter">doc</span>: <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span>
 <div class="tsd-comment tsd-typography"><p>The document this node belongs to.</p>
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-class">Namespace</a></h4><aside class="tsd-sources">
-<p>Overrides <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#constructor">constructor</a></p>
+<p>Overrides Node.constructor</p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L715">dom.ts:715</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L884">dom.ts:884</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -88,17 +107,17 @@
 <div class="tsd-signature"><span class="tsd-kind-property">parent</span><span class="tsd-signature-symbol">:</span> <a href="dom.Node.html" class="tsd-signature-type tsd-kind-class">Node</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div><aside class="tsd-sources">
 <p>Inherited from <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#parent">parent</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L107">dom.ts:107</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L130">dom.ts:130</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="prefix"><span>prefix</span><a href="#prefix" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">prefix</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L705">dom.ts:705</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L865">dom.ts:865</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="uri"><span>uri</span><a href="#uri" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">uri</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L706">dom.ts:706</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L866">dom.ts:866</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="accessors-1">Accessors<a href="#accessors-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -111,7 +130,7 @@
 <h4 class="tsd-returns-title">Returns <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
 <p>Inherited from Node.document</p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L118">dom.ts:118</a></li></ul></aside></div></li>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L141">dom.ts:141</a></li></ul></aside></div></li>
 <li>
 <div class="tsd-signature" id="documentdocument-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">document</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">val</span><span class="tsd-signature-symbol">:</span> <a href="dom.Document.html" class="tsd-signature-type tsd-kind-class">Document</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
 <div class="tsd-description">
@@ -122,7 +141,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <p>Inherited from Node.document</p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L122">dom.ts:122</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L145">dom.ts:145</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="html"><span>html</span><a href="#html" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -132,7 +151,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <p>Inherited from Node.html</p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L126">dom.ts:126</a></li></ul></aside></div></li></ul></section></section></details>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L149">dom.ts:149</a></li></ul></aside></div></li></ul></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -159,7 +178,7 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">number</span></h4><p>-1 if a &lt; b, 1 if a &gt; b, 0 if equan.</p>
 <aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L729">dom.ts:729</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L918">dom.ts:918</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="escape"><code class="tsd-tag">Static</code><span>escape</span><a href="#escape" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -182,7 +201,7 @@
 <aside class="tsd-sources">
 <p>Inherited from <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#escape">escape</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L142">dom.ts:142</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L165">dom.ts:165</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="isnode"><code class="tsd-tag">Static</code><span>is<wbr/>Node</span><a href="#isnode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -196,7 +215,25 @@
 <h4 class="tsd-returns-title">Returns <span class="tsd-kind-parameter">n</span> <span class="tsd-signature-keyword">is</span> <a href="dom.Node.html" class="tsd-signature-type tsd-kind-class">Node</a></h4><aside class="tsd-sources">
 <p>Inherited from <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#isnode">isNode</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L130">dom.ts:130</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L153">dom.ts:153</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="equal"><span>equal</span><a href="#equal" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="equal-1"><span class="tsd-kind-call-signature">equal</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">ns</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Namespace</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#equal-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Is this namespace declaration equal to another one?</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">ns</span>: <a href="" class="tsd-signature-type tsd-kind-class">Namespace</a></span>
+<div class="tsd-comment tsd-typography"><p>The other one.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><p>True if equal.</p>
+<aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L939">dom.ts:939</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="first"><span>first</span><a href="#first" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -219,7 +256,7 @@ if none is provided.</p>
 <aside class="tsd-sources">
 <p>Inherited from <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#first">first</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L211">dom.ts:211</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L234">dom.ts:234</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="get"><span>get</span><a href="#get" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -247,7 +284,7 @@ if none is provided.</p>
 </div></div><aside class="tsd-sources">
 <p>Inherited from <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#get">get</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L194">dom.ts:194</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L217">dom.ts:217</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member tsd-is-inherited">
 <h3 class="tsd-anchor-link" id="text"><code class="tsd-tag">Abstract</code><span>text</span><a href="#text" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures tsd-is-inherited">
@@ -266,7 +303,7 @@ if none is provided.</p>
 <aside class="tsd-sources">
 <p>Inherited from <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#text">text</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L230">dom.ts:230</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L253">dom.ts:253</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="tostring"><span>to<wbr/>String</span><a href="#tostring" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -285,7 +322,7 @@ if none is provided.</p>
 <aside class="tsd-sources">
 <p>Overrides <a href="dom.Node.html">Node</a>.<a href="dom.Node.html#tostring">toString</a></p>
 <ul>
-<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/7ac24b208da4483f7972edcd29cb55eba2d322a5/src/dom.ts#L750">dom.ts:750</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/hildjj/expat-wasm-dom/blob/e812e469d437297d77e74887fcc2972c14065d93/src/dom.ts#L951">dom.ts:951</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
@@ -308,7 +345,7 @@ if none is provided.</p>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Accessors"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Accessors</summary>
 <div><a href="#document" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>document</span></a><a href="#html" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Accessor"><use href="../assets/icons.svg#icon-262144"></use></svg><span>html</span></a></div></details>
 <details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Methods</summary>
-<div><a href="#compare"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>compare</span></a><a href="#escape" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>escape</span></a><a href="#isnode" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Node</span></a><a href="#first" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>first</span></a><a href="#get" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get</span></a><a href="#text" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>text</span></a><a href="#tostring"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>to<wbr/>String</span></a></div></details></div></details></div>
+<div><a href="#compare"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>compare</span></a><a href="#escape" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>escape</span></a><a href="#isnode" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Node</span></a><a href="#equal"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>equal</span></a><a href="#first" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>first</span></a><a href="#get" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get</span></a><a href="#text" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>text</span></a><a href="#tostring"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Method"><use href="../assets/icons.svg#icon-2048"></use></svg><span>to<wbr/>String</span></a></div></details></div></details></div>
 <div class="site-menu">
 <nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://github.com/hildjj/expat-wasm-dom/">GitHub</a><a href="http://hildjj.github.io/expat-wasm-dom/">Documentation</a></nav>
 <nav class="tsd-navigation"><a href="../modules.html">expat-wasm-dom</a>
