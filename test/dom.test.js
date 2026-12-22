@@ -39,8 +39,12 @@ test('Element', t => {
   t.assert.equal(util.inspect(f, {depth: 0}), '{Element <foo a="b">...</foo>}');
   t.assert.notEqual(util.inspect(f, {depth: 0, colors: true}), '{Element <foo a="b">...</foo>}');
 
-  f.add(new dom.Element('bar'));
+  const bar = f.add(new dom.Element('bar'));
   t.assert.ok(f.hasElement());
+  t.assert.equal(f.element({local: 'bar'}), bar);
+  const baz = f.add(new dom.Element({local: 'baz', ns: 'boo'}));
+  t.assert.equal(f.element({local: 'baz'}), baz);
+  t.assert.equal(f.element({local: 'baz', ns: 'boo'}), baz);
 });
 
 test('escape', t => {
@@ -90,6 +94,7 @@ test('ParentNode', t => {
 
 test('Document', t => {
   const doc = new dom.Document();
+  t.assert.deepEqual(doc.first('/'), doc);
   doc.add(new dom.Element('foo'));
 
   t.assert.deepEqual(doc.get('/'), [doc]);
@@ -190,6 +195,16 @@ test('compare attributes', t => {
   t.assert.equal(dom.Attribute.compare(foo_a, foo_b, col), -1);
 });
 
+test('Namespace', t => {
+  t.assert.throws(() => new dom.Namespace(), {message: 'Invalid namespace pieces, no "ns"'});
+  t.assert.throws(() => new dom.Namespace('foo'), {message: 'Invalid namespace pieces, no "ns"'});
+  const doc = new dom.Document();
+  const ns = new dom.Namespace({prefix: 'b', ns: 'bbb'}, doc);
+  t.assert.equal(ns.document, doc);
+  t.assert.equal(ns.uri, 'bbb');
+  t.assert.equal(ns.prefix, 'b');
+});
+
 test('compare ns', t => {
   const col = new Intl.Collator();
   const foo = new dom.Namespace('foo', 'urn:b');
@@ -227,6 +242,14 @@ test('pendingNS', t => {
   t.assert.equal(circle.toString(), '<circle xmlns="https://www.w3.org/2000/svg"/>');
   e.add(circle);
   t.assert.equal(e.toString(), '<svg xmlns="https://www.w3.org/2000/svg"><rect/><circle/></svg>');
+  t.assert.deepEqual(e.pendingNS, []);
+  t.assert.deepEqual(circle.pendingNS, []);
+
+  const a = new dom.Element('foo', [[{local: 'b', ns: 'aaa', prefix: 'a'}, 'c']]);
+  t.assert.equal(a.toString(), '<foo xmlns:a="aaa" a:b="c"/>');
+  e.add(a);
+  t.assert.deepEqual(a.pendingNS, []);
+  t.assert.equal(a.toString(), '<foo xmlns:a="aaa" a:b="c"/>');
 });
 
 test('pretty', t => {
