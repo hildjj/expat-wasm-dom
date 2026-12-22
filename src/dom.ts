@@ -16,6 +16,7 @@ import {XPath, type XPathResult, type XPathResultItem} from './xpath.js';
 import type {InspectContext} from 'node:util';
 import {LineWrap} from '@cto.af/linewrap';
 import type {Model} from 'expat-wasm';
+import {assert} from '@cto.af/utils';
 
 // See:
 // https://html.spec.whatwg.org/multipage/syntax.html#elements-2
@@ -95,7 +96,19 @@ export interface Pieces {
   prefix?: string;
 }
 
-export type AttributePair = [Pieces, string];
+/** Used for creating Namespace instances. */
+export interface NamespacePieces {
+  /** The namespace URI. */
+  ns: string;
+
+  /** Ignored. */
+  local: string;
+
+  /** The prefix used for the current name. */
+  prefix?: string;
+}
+
+export type AttributePair = [Pieces | string, string];
 export interface AttributeObject {
   [key: string]: string;
 }
@@ -105,6 +118,10 @@ export interface AttributeObject {
  * Use the prefix '' for the default namespace.
  */
 export type NamespaceBinding = [prefix: string, uri: string];
+
+function hasNS(pieces: Pieces): pieces is NamespacePieces {
+  return Boolean(pieces.ns);
+}
 
 /**
  * The base class for all node types.
@@ -285,14 +302,12 @@ export abstract class ParentNode extends Node {
 
     // If child node is element, might have namespaces that are already
     // in scope from this or ancestors.
-    if (node instanceof Element && node.pendingNS) {
-      if (this instanceof Element && this.nsInScope(node.pendingNS)) {
-        node.pendingNS = undefined;
+    if (node instanceof Element) {
+      if (this instanceof Element) {
+        node.pendingNS = node.pendingNS.filter(p => !this.nsInScope(p));
       }
-      if (node.pendingNS) {
-        node.ns.push(node.pendingNS);
-        node.pendingNS = undefined;
-      }
+      node.ns.push(...node.pendingNS);
+      node.pendingNS = [];
     }
     return node;
   }
@@ -506,7 +521,7 @@ export class Element extends ParentNode {
   public name: Pieces;
   public att: Attribute[];
   public ns: Namespace[];
-  public pendingNS: Namespace | undefined = undefined;
+  public pendingNS: Namespace[] = [];
 
   /**
    * Creates an instance of Element.
@@ -515,15 +530,16 @@ export class Element extends ParentNode {
    * @param attribs List of name/value pairs for attributes, or options
    *   object.
    * @param ns List of prefix/URI pairs for namespaces that are declared in
-   *   this element.  You do not need to include a binding for the element's
-   *   namespace unless you're sure you want to declare it here instead of in
-   *   whatever parent this element gets added to.
+   *   this element.  If this is undefined, some heuristics will be performed
+   *   to attempt to put namespace declarations in the right place for element
+   *   and attribute names that are specified in Pieces.  DomParser always
+   *   specifies an ns list even if it is correctly empty.
    * @param doc The document this node belongs to.
    */
   public constructor(
     name: string | Pieces,
     attribs: AttributePair[] | AttributeObject = [],
-    ns: NamespaceBinding[] = [],
+    ns?: NamespaceBinding[],
     doc: Document | null = null
   ) {
     super(doc);
@@ -535,21 +551,33 @@ export class Element extends ParentNode {
       this.att = Object.entries(attribs)
         .map(([k, v]) => new Attribute({local: k}, v, this.document));
 
-    this.ns = ns.map(
-      ([prefix, uri]) => new Namespace(prefix, uri, this.document)
-    );
+    if (ns) {
+      this.ns = ns.map(
+        ([prefix, uri]) => new Namespace(prefix, uri, this.document)
+      );
+    } else {
+      this.ns = [];
+      // We're going to add a ns here if there isn't one already. This will need
+      // to be cleaned up in ParentNode.add if the parent node already has this
+      // ns in scope.  This is never needed when parsing, since the parser knows
+      // what namespaces are in scope. Hoever, it's needed if we're creating
+      // elements by hand and do not include the namespace in the ns array,
+      // which is completely reasonable.  We don't know the parent node yet,
+      // or we would do the fixup here.
+      if (hasNS(this.name)) {
+        const pending = new Namespace(this.name, this.document);
+        if (!this.nsInScope(pending)) {
+          this.pendingNS.push(pending);
+        }
+      }
 
-    // We're going to add a ns here if there isn't one already. This will need
-    // to be cleaned up in ParentNode.add if the parent node already has this
-    // ns in scope.  This is never needed when parsing, since the parser knows
-    // what namespaces are in scope. Hoever, it's needed if we're creating
-    // elements by hand and do not include the namespace in the ns array,
-    // which is completely reasonable.  We don't know the parent node yet,
-    // or we would do the fixup here.
-    if (this.name.ns) {
-      const pending = new Namespace(this.name.prefix ?? '', this.name.ns);
-      if (!this.nsInScope(pending)) {
-        this.pendingNS = pending;
+      for (const a of this.att) {
+        if (hasNS(a.name)) {
+          const pending = new Namespace(a.name, this.document);
+          if (!this.nsInScope(pending)) {
+            this.pendingNS.push(pending);
+          }
+        }
       }
     }
   }
@@ -562,9 +590,7 @@ export class Element extends ParentNode {
     super.document = val;
     this.att.forEach(a => (a.document = val));
     this.ns.forEach(a => (a.document = val));
-    if (this.pendingNS) {
-      this.pendingNS.document = val;
-    }
+    this.pendingNS.forEach(a => (a.document = val));
   }
 
   /**
@@ -611,7 +637,7 @@ export class Element extends ParentNode {
    */
   public removeAttribute(name: string | Pieces): Attribute | null {
     const nm = (typeof name === 'string') ? {local: name} : name;
-    let a = null;
+    let a: Attribute | null = null;
     this.att = this.att.filter(att => {
       if (att.name.local !== nm.local) {
         return true;
@@ -619,12 +645,19 @@ export class Element extends ParentNode {
       if (nm.ns && (att.name.ns !== nm.ns)) {
         return true;
       }
-      // Assert: a == null.  It shouldn't be possible to have 2 matches.
+
+      assert(a == null, "It shouldn't be possible to have 2 matches.");
       a = att;
       return false;
     });
     return a;
   }
+
+  /**
+   * Find a direct child by name pieces.  The prefix is ignored.
+   * @param name
+   */
+  public element(name: Pieces): Element | undefined;
 
   /**
    * Find a direct child element of the given local name and namespace.
@@ -634,7 +667,11 @@ export class Element extends ParentNode {
    *   in any namespace.
    * @returns The first matching element, if one is found.
    */
-  public element(local: string, ns?: string): Element | undefined {
+  public element(local: string, ns?: string): Element | undefined;
+  public element(local: string | Pieces, ns?: string): Element | undefined {
+    if (typeof local !== 'string') {
+      ({local, ns} = local);
+    }
     return this.children.find(e => (e instanceof Element) &&
         (!ns || (ns === e.name.ns)) &&
         (local === e.name.local)) as Element | undefined;
@@ -657,7 +694,7 @@ export class Element extends ParentNode {
         return true;
       }
     }
-    return Boolean(this.pendingNS?.equal(ns));
+    return this.pendingNS.some(n => n.equal(ns));
   }
 
   /**
@@ -716,9 +753,7 @@ export class Element extends ParentNode {
 
     ret += color(this.name.local, NAME, options);
     ret += this.ns.map(n => n.toString(options)).join('');
-    if (this.pendingNS) {
-      ret += this.pendingNS.toString(options);
-    }
+    ret += this.pendingNS.map(n => n.toString(options)).join('');
     ret += this.att.map(a => a.toString(options)).join('');
     if (this.children.length > 0) {
       if (this.html && VOID_ELEMENTS.has(this.name.local)) {
@@ -758,13 +793,19 @@ export class Element extends ParentNode {
 
 /**
  * A prefix/URI combination for a namespace declaration.
- *
- * @class Namespace
- * @extends {Node}
  */
 export class Namespace extends Node {
   public prefix: string;
   public uri: string;
+
+  /**
+   * Creates an instance of Namespace.
+   *
+   * @param pieces Name, in parts.  "local" is ignored.  Use {prefix: ''} for
+   *   default.  "ns" is required.
+   * @param doc The document this node belongs to.
+   */
+  public constructor(pieces: NamespacePieces, doc: Document | null);
 
   /**
    * Creates an instance of Namespace.
@@ -776,8 +817,24 @@ export class Namespace extends Node {
   public constructor(
     prefix: string,
     uri: string,
+    doc: Document | null,
+  );
+  public constructor(
+    prefix: string | NamespacePieces,
+    uri: string | Document | null = null,
     doc: Document | null = null
   ) {
+    if (doc == null) {
+      if (uri instanceof Document) {
+        doc = uri;
+      }
+    }
+    if (typeof prefix === 'object') {
+      ({prefix = '', ns: uri} = prefix);
+    }
+    if ((typeof uri !== 'string') || (uri.length === 0)) {
+      throw new Error('Invalid namespace pieces, no "ns"');
+    }
     super(doc);
     this.prefix = prefix;
     this.uri = uri;
