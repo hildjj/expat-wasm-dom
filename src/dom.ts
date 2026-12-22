@@ -277,8 +277,10 @@ export abstract class ParentNode extends Node {
   }
 
   public override set document(val: Document | null) {
-    super.document = val;
-    this.children.forEach(c => (c.document = val));
+    if (super.document !== val) {
+      super.document = val;
+      this.children.forEach(c => (c.document = val));
+    }
   }
 
   /**
@@ -287,29 +289,38 @@ export abstract class ParentNode extends Node {
    * @param node The node to add.
    * @returns The added node.
    */
-  public add(node: Node): Node {
-    if (Text.isText(node) && (this.children.length > 0)) {
-      const prev = this.children[this.children.length - 1];
-      if (Text.isText(prev)) {
-        prev.txt += node.txt;
-        return prev;
+  public add(node: Node): Node;
+  public add(first: Node, second: Node, ...rest: Node[]): Node[];
+  public add(...nodes: Node[]): Node[] | Node {
+    const res: Node[] = [];
+    for (const node of nodes) {
+      if (Text.isText(node) && (this.children.length > 0)) {
+        const prev = this.children[this.children.length - 1];
+        if (Text.isText(prev)) {
+          prev.txt += node.txt;
+          return prev;
+        }
       }
-    }
 
-    node.parent = this;
-    node.document = this.document;
-    this.children.push(node);
+      node.parent = this;
+      node.document = this.document;
+      this.children.push(node);
 
-    // If child node is element, might have namespaces that are already
-    // in scope from this or ancestors.
-    if (node instanceof Element) {
-      if (this instanceof Element) {
-        node.pendingNS = node.pendingNS.filter(p => !this.nsInScope(p));
+      // If child node is element, might have namespaces that are already
+      // in scope from this or ancestors.
+      if (node instanceof Element) {
+        if (this instanceof Element) {
+          node.pendingNS = node.pendingNS.filter(p => !this.nsInScope(p));
+        }
+        node.ns.push(...node.pendingNS);
+        node.pendingNS = [];
       }
-      node.ns.push(...node.pendingNS);
-      node.pendingNS = [];
+      res.push(node);
     }
-    return node;
+    if (nodes.length === 1) {
+      return res[0];
+    }
+    return res;
   }
 
   /**
@@ -473,6 +484,60 @@ export class Document extends ParentNode {
   }
 
   /**
+   * Creates an instance of Element in this document.
+   *
+   * @param name If a string, the local name.
+   * @param attribs List of name/value pairs for attributes, or options
+   *   object.
+   * @param ns List of prefix/URI pairs for namespaces that are declared in
+   *   this element.  If this is undefined, some heuristics will be performed
+   *   to attempt to put namespace declarations in the right place for element
+   *   and attribute names that are specified in Pieces.  DomParser always
+   *   specifies an ns list even if it is correctly empty.
+   * @returns The created element.
+   */
+  public el(
+    name: string | Pieces,
+    attribs: AttributePair[] | AttributeObject = [],
+    ns?: NamespaceBinding[]
+  ): Element {
+    return new Element(name, attribs, ns, this);
+  }
+
+  /**
+   * Creates an instance of Text in this document.
+   *
+   * @param str The unescaped text.
+   * @returns Text instance.
+   */
+  public txt(str: string): Text {
+    return new Text(str, this);
+  }
+
+  /**
+   * Creates an instance of Comment in this document.
+   *
+   * @param str The text of the comment.
+   * @returns Comment instance.
+   */
+  public comment(str: string): Comment {
+    return new Comment(str, this);
+  }
+
+  /**
+   * Create a CdataSection in this document, with optional Text child.
+   * @param str If provided, add a text section to the cdata.
+   * @returns CdataSection instance.
+   */
+  public cdata(str?: string): CdataSection {
+    const cd = new CdataSection(this);
+    if (typeof str === 'string') {
+      cd.add(this.txt(str));
+    }
+    return cd;
+  }
+
+  /**
    * Get all of the nodes that match the given XPath pattern, with the given
    * context for XPath execution.
    *
@@ -587,10 +652,12 @@ export class Element extends ParentNode {
   }
 
   public override set document(val: Document | null) {
-    super.document = val;
-    this.att.forEach(a => (a.document = val));
-    this.ns.forEach(a => (a.document = val));
-    this.pendingNS.forEach(a => (a.document = val));
+    if (super.document !== val) {
+      super.document = val;
+      this.att.forEach(a => (a.document = val));
+      this.ns.forEach(a => (a.document = val));
+      this.pendingNS.forEach(a => (a.document = val));
+    }
   }
 
   /**
@@ -1592,7 +1659,11 @@ export class AttlistDecl extends ParentNode {
    * @param node The node to add.
    * @returns The added node.
    */
-  public override add(node: Node): Node {
+  public override add(node: Node): Node;
+  public override add(first: Node, second: Node, ...rest: Node[]): Node[];
+  public override add(...nodes: Node[]): Node | Node[] {
+    assert(nodes.length === 1, 'Add AttlistDecl one at a time.');
+    const [node] = nodes;
     if (node instanceof AttributeDecl || !this.parent) {
       return super.add(node);
     }
