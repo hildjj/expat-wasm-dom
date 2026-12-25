@@ -218,8 +218,8 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0(supports-color@7.2.0)
       eslint-plugin-jsdoc:
-        specifier: ^65.8.6
-        version: 65.9.3(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2)
+        specifier: ^65.8.7
+        version: 65.10.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2)
       peggy:
         specifier: ^5.1.1
         version: 5.1.1
@@ -574,8 +574,8 @@ packages:
     resolution: {integrity: sha512-/tl1XiBog6XMb1T9kalFerYU86sYsl6EtrlvGI5RVtlHOQdEEJAIPRxmX4vnKG3uoY5aVEkJOWzbPM5tsncmFQ==}
     engines: {node: '>=18'}
 
-  '@putout/compare@19.8.5':
-    resolution: {integrity: sha512-sAcXayFI7bi6d7w98rCJ6sPit6LuV5ozewMYh7GtBRvaM7Gaki1Qc0cz5faiZQ4gaOd8Irmr+7vPbNtpwRTNBQ==}
+  '@putout/compare@19.9.0':
+    resolution: {integrity: sha512-NUEPAGcfr397NWWh2EpoT/QFZoVbYHBCrZS4gLVGDsWNfW0PK/4QoUV4+luRzbGaiD6b/v9BrpePrz8+9sbOgw==}
     engines: {node: '>=22'}
 
   '@putout/engine-loader@17.4.0':
@@ -674,8 +674,8 @@ packages:
     resolution: {integrity: sha512-TJxXfrpZGzSf7pQ96MMBpPICtM5G9r7MAWKpH3GJi3deGII3ILLibA47P2qMeUbCmXml5wG6DTQS7OZFOrTIUQ==}
     engines: {node: '>=16'}
 
-  '@putout/operate@15.12.0':
-    resolution: {integrity: sha512-pOlAZ/f+bAeJn6wwuw4oALhG50A9Pfamiq19gZy4ZKG5DDiyFADDYI4MOnq7wWEB458XMZasESJKDjIjFpAQXA==}
+  '@putout/operate@15.13.0':
+    resolution: {integrity: sha512-fu9Uk49Z9jYbIZUSiCKAek7HjYN9wbg3jUjBfMxFI7xkIQ8XoXiijfj/CYoPAr2Or8OwCULCXI0Y13uKlYyfWQ==}
     engines: {node: '>=22'}
 
   '@putout/operator-add-args@15.3.1':
@@ -688,8 +688,8 @@ packages:
     resolution: {integrity: sha512-kWulNxlp2ahOim903awhHwPz1IYKp7EEuUuMvhZeZ386ICatYvvNkySmN5caPBXzlPSMYTb2laMB1jIXetDJpA==}
     engines: {node: '>=22'}
 
-  '@putout/operator-declare@18.2.0':
-    resolution: {integrity: sha512-uyD8uUWzandSCpxQMBGQfjZamMNB8mgr4c15gxw/mbRcK6IN7uHVGtw6JeMM0t/O7ft3EUY/gz4kMK1FTq7GXg==}
+  '@putout/operator-declare@18.3.0':
+    resolution: {integrity: sha512-hG77pHEJ1yEeoA6te38KTMsY0uFSbwaSxF7XljegkxDKfpQdStyM67NrE0Kg6B7PQg6nm63UpgdGXrx5JHf2EA==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -738,8 +738,8 @@ packages:
     resolution: {integrity: sha512-rTkc/2aOzu6aQ0LPT15/Tx0nTKfuhJZ5ANuBNY5o9fJK72S5g7vkVasXpkxQ82pZ4Cby6MrwyhSMCABNwnZRAw==}
     engines: {node: '>=22'}
 
-  '@putout/operator-regexp@5.2.0':
-    resolution: {integrity: sha512-lc0ILbghFgetG0MO66B2MLTU9iQGJ1q1wb2e6SddWktG2R6MtxXWZstC+nYOWUiZjRM6VCK/bgT8eofSsgcSEQ==}
+  '@putout/operator-regexp@5.3.0':
+    resolution: {integrity: sha512-zmR18+PKdvY+eMW6nz6KvHeX2zUpttmW5rK5p3k8youEDLLmtu7CR4wZ57SAx3SHNAg0vDF3AxNxe+KHT0akPg==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -862,8 +862,8 @@ packages:
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-arguments@2.2.0':
-    resolution: {integrity: sha512-ge30YrMdoE/VO9PD1DQUQMhY3Ewj2osb0XLTdao5FmN7/+dXPgNOW++e1doEMeNvLSYGIfw+b+AuAd/4SuilUw==}
+  '@putout/plugin-arguments@2.3.0':
+    resolution: {integrity: sha512-LoLriVc3/gBz5MzyJmV9IHnw8WNRRhJXrxp7Fu66JXD8hSb41SvdgA7MWzEIRhaSn9j74J7lqO/Wf1yqNktDUg==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -880,8 +880,8 @@ packages:
     peerDependencies:
       putout: '>=33'
 
-  '@putout/plugin-conditions@9.2.6':
-    resolution: {integrity: sha512-pc20siIKOq9wDmjlxnlypZXJM4cl9fEpDNvW4V+SY6oYXuvESKEKfepshi0xgBI+omwAxPEDifVqfDP88autbw==}
+  '@putout/plugin-conditions@9.3.0':
+    resolution: {integrity: sha512-O+8F71veYITXgItVapBG6DkaS+NfDp3V805Chr9O0uKqeZEc0ZFZPWr7NVoCcUc0sAa/x8mVShCQOAKFoi8MyQ==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -940,8 +940,8 @@ packages:
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-declare-before-reference@10.6.0':
-    resolution: {integrity: sha512-XmrBu3bsk2bhNchZfTJDO8l21nZUIWPpirt3eKVN0Bo/lxc8J1PVnkmxJY0ukDngbDFyOQw6wBmNliVe+da6hw==}
+  '@putout/plugin-declare-before-reference@10.7.0':
+    resolution: {integrity: sha512-wcdwpB5/gkxNb3MwNqagC1xd42nyvrURU7rRzMFaxE9PLNp9kq2qIwHq7a1KZOVSq2+J7umHCsnCPLGMrVdWLw==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -970,8 +970,8 @@ packages:
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-esm@10.12.4':
-    resolution: {integrity: sha512-GV9w8AQDYMFp3tRzDBAHYQLWIlO2kojxPiRFmPgwsSS4qoSizOK8OQMA/PrKqgdunVRuIB9aw6659bEdgiOruQ==}
+  '@putout/plugin-esm@10.13.0':
+    resolution: {integrity: sha512-wGsoir6m9UgqfxGlGlKb2zx3XaKjuhlYhBejnK6xjCpMKSEMTx1SxkbssUZzraCi7Ri1LJ0aFA0shH5h43tQKQ==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -982,14 +982,14 @@ packages:
     peerDependencies:
       putout: '>=40'
 
-  '@putout/plugin-filesystem@13.6.0':
-    resolution: {integrity: sha512-+jB/jEk1O9Nr2baTPncLKPfXtDYh+kuSEnm+7BFYA4hohIodpERBluQRYDU/BrRR75L2CzuPke6FXFLE3DdJxw==}
+  '@putout/plugin-filesystem@13.7.0':
+    resolution: {integrity: sha512-NtRSl67gvMcSDXIIoCGsiqjxKVIj3X4fGBbrtxE6PhsT9Kz/4SroWrCU0K1V5jixOKL2KigGojrxbe9zvsbhIw==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-for-of@12.8.1':
-    resolution: {integrity: sha512-oGJ3uiWYb8CFEevPo5jlBHjiOq41ZohXRLcUI13rb6cXCdBhowrT+rgJJyoRsFay8vFrYd7puZcdCQGAUFwmGQ==}
+  '@putout/plugin-for-of@12.9.0':
+    resolution: {integrity: sha512-v3TB2zWLqDIBp3isJln0Eav3ldlykvtHb9cU+jypNowMwEWWppvSsLQe2UheoykZFnvmqTwDOKyvfCXK3FSm5Q==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1000,8 +1000,8 @@ packages:
     peerDependencies:
       putout: '>=40'
 
-  '@putout/plugin-github@21.3.0':
-    resolution: {integrity: sha512-zq2CrDIGhQ+Bycl8rw2VSU9aPc/YayZu6y5nED4TaDSNi97hODUhQpA3NhSqFJJ1+syQI/Ba953tl2yXPVwoNg==}
+  '@putout/plugin-github@21.4.0':
+    resolution: {integrity: sha512-2eovzbbKwonNY459F29UYgC+McXKumPeom8yZcmGdzW6voJ/2sIhWwCde0/tTWx62+ki9p7HT9t/HN020VRbbg==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1024,8 +1024,8 @@ packages:
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-madrun@24.4.2':
-    resolution: {integrity: sha512-kiQakvKswwm/KS6Pi0WYiRQ3mMzE4GCb2RvpmsR87/vd54uVAz2wBklxmRM0vwO/BuCY93QrmC5ZrN2kvcwGKw==}
+  '@putout/plugin-madrun@24.5.0':
+    resolution: {integrity: sha512-iCmGyH3JjBg3hkgeNoDlhyp83FFHw6f/qqHGOIeuyQqNZAmDHPB4uyGTcCKC69np9LFNRQRmqga71YpTBPOw/g==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1066,8 +1066,8 @@ packages:
     peerDependencies:
       putout: '>=41'
 
-  '@putout/plugin-nodejs@22.0.2':
-    resolution: {integrity: sha512-n5BReucmBHFN2guxFN3ntF8csnCOyOyO2apHE95xbQjllV7nj5USY9+mMYfM77D10+kbahrrFZhWyWFLwnRQsw==}
+  '@putout/plugin-nodejs@22.1.0':
+    resolution: {integrity: sha512-QeMqZb3QVAuA9hAxn8noKBzUYMuafM6Cfdr4gaSdReyoBO3iGVZ1JzxVL6NHEWmksf3z8VWy+mjZl6IXg/sKqw==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1108,8 +1108,8 @@ packages:
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-putout@29.41.1':
-    resolution: {integrity: sha512-uHlPbFk/VV0o60Sr2KDzXCPE9Ys+G/a0DEUigu2nmKKDZXcd59tDA2ylC3p5YS6WhyAtYtXptxvn+1C1aB8vTA==}
+  '@putout/plugin-putout@29.42.0':
+    resolution: {integrity: sha512-8BsLcgvkHzRJGUT77AJaLMXpAT2fAU9gSS9aiMi8fPIkTuvT+57r6RxHpDRAbXzTUm0S/GW8CSnvtwJFInJBDg==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1174,8 +1174,8 @@ packages:
     peerDependencies:
       putout: '>=40'
 
-  '@putout/plugin-remove-unused-expressions@13.0.0':
-    resolution: {integrity: sha512-+hsPImdjlQFkRlxtb/atwtnaRvO/WVwOnuTRJwSb0AKhZhif/gYCww9L3u6MaI5XW+KXu8Ui0MKRpHfcjIwu/w==}
+  '@putout/plugin-remove-unused-expressions@13.1.0':
+    resolution: {integrity: sha512-OxkblseP0uzr1TNeRJ0qZpBHrQxZDdRZjdZkfEQ1b2472DSg+GkCZUzNokoyqtFnGOeMaLTkxkfkNIPhaj/tlA==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1294,26 +1294,26 @@ packages:
     peerDependencies:
       putout: '>=41'
 
-  '@putout/plugin-spread@3.2.0':
-    resolution: {integrity: sha512-EDRKPGeve59z1UaaW7XAR/xkse1XZ2Fe5RoP8Sx8Qil26+A5N9LOHolf9lmCaOclixui3rbBSCxIii9wv0+P/w==}
+  '@putout/plugin-spread@3.3.0':
+    resolution: {integrity: sha512-tf30bpThqCv5EzO74i7z82iDqgmxVde7w6nqqEOrf5O1WHlriUs4O+YwamP1gdTVPkRDuu4mIfsP+C9KK724XQ==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-tape@21.22.3':
-    resolution: {integrity: sha512-Z3PYS7vFl2rWkXqoosN5tATlK7Pb+ccBLZbvBDFKsOPrTuFUDTcjoo0+195VqA92cY3pUF6N1yGh39L2moq0NQ==}
+  '@putout/plugin-tape@21.23.0':
+    resolution: {integrity: sha512-Tct60G2nYq72QKeyo1VtEF7nfay+R8SWw/tIzJDRkmnVcbwKX+eZyxgUD+Ms94n8niDq6Uq5w/ImK8x5eI/+bw==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-try-catch@8.3.0':
-    resolution: {integrity: sha512-Hbo636fAQm96lDHuBwlqcFSvswZDKF4rii8XFOrWYEAnorWnESh5FqnsSrltyswPylXVNVgwrxfhqQrkW2KRDg==}
+  '@putout/plugin-try-catch@8.4.0':
+    resolution: {integrity: sha512-i+kTauiQbAgQgfauaTMKSL4JWbITEApxvjJn4xt+hMcTQwQ0oR9Lq1c6fHw5BYI34UtUiKaJlesi7vB4GEwrwQ==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-type-checker@2.4.0':
-    resolution: {integrity: sha512-U3Dke4Te7GXkg/JlRBfEzjUi82sO68eLYDUqwrLwxUXuxhMNEmqKrXk04bBfIIAKAlN7HFa95KOISt5WvEpn9A==}
+  '@putout/plugin-type-checker@2.7.0':
+    resolution: {integrity: sha512-Qri1xzoqhRuDMHR66rktmEEQa0zwpE3I3GhsEDpePXnHSRIyo7AXrjXGahVsJfChEMMw7NErpyJ7nFQb4OLtqA==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1330,8 +1330,8 @@ packages:
     peerDependencies:
       putout: '>=42'
 
-  '@putout/plugin-variables@2.8.1':
-    resolution: {integrity: sha512-rjS/iKuEwqe6fqDtFYPyYp7NIvRfa1yCMwc10srC90wFK9zowIuRxVzscl1OXwALe906puPwVtJHHjJug2pb0Q==}
+  '@putout/plugin-variables@2.9.0':
+    resolution: {integrity: sha512-3waieQ6VaKHwunjrf0H8HWa2k9pSY0pSTBAmD+hjjbUP+7LILH2MCUejg5JFFrGCwFMflxpL1Dl8n41m7NIy2A==}
     engines: {node: '>=22'}
     peerDependencies:
       putout: '>=42'
@@ -1342,8 +1342,8 @@ packages:
     peerDependencies:
       putout: '>=40'
 
-  '@putout/printer@18.58.0':
-    resolution: {integrity: sha512-4zAYyOerzirbwr5FZPsBX6xt9252Z3n5ZKkMqyklTY8L+zN9a5a2ZenodHBn9VcI1yzQuhJ44nEqcULkziRSLA==}
+  '@putout/printer@18.59.0':
+    resolution: {integrity: sha512-VtKbZGCI7dYyUsLrLybxFBE437FfHHNm6kSVcy5nUlWYIn4LGqMBGqytKf7cMmcWWCuIM3I90YAM6ftzLbmNtA==}
     engines: {node: '>=22.13'}
 
   '@putout/processor-css@13.3.2':
@@ -1449,8 +1449,8 @@ packages:
       oxlint:
         optional: true
 
-  '@stylistic/stylelint-plugin@6.1.0':
-    resolution: {integrity: sha512-M6uZ0X2f+tfWBSF4Mk68ElZSNIdELvZEJH45/byADuDzkZTU5jUh2K04iYwrY8nEWU/zDyrka25QlnQb3DVhRQ==}
+  '@stylistic/stylelint-plugin@6.1.1':
+    resolution: {integrity: sha512-A7Doq2u3ARC+3U3rlqXAH+SC5ooVkWXu6NIoV9IJcG7lvc6TdAHZl5qWCN7QxHAN3XvfvRw9NHZPCUwr4SuL+A==}
     peerDependencies:
       stylelint: ^18.1.0
 
@@ -1992,8 +1992,8 @@ packages:
     peerDependencies:
       eslint: '>=8'
 
-  eslint-plugin-jsdoc@65.9.3:
-    resolution: {integrity: sha512-br1XG/bkFVwsuSr7IrF60aB/srSp4pMZ0tAQbGXTrp2CjxYlZLCxjR9XkRIYX/eJl37Cxy9aVmsZU7Mp/MGjPA==}
+  eslint-plugin-jsdoc@65.10.0:
+    resolution: {integrity: sha512-CEGnPSN02ha5Tk9Bd837e7C8d8lEVERp4N2bqCx7i8luFeh/76DP+LPl5T+vMTR4LGYyjs5ICUyhm6E+jyXTTg==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -2480,8 +2480,8 @@ packages:
     resolution: {integrity: sha512-HGYWWS/ehqTV3xN10i23tkPkpH46MLCIMFNCaaKNavAXTF1RkqxawEPtnjnGZ6XKSInBKkiOA5BKS+aZiY3AvA==}
     engines: {node: '>=8'}
 
-  jessy@5.0.1:
-    resolution: {integrity: sha512-bEYuTCmmYKWjSA5eQDQviponWoaBS2tB6tyfteUclLhQV9//0avi96oZjGcq/xvEkGlyOZySQZ5skE6dy/nxdQ==}
+  jessy@5.0.2:
+    resolution: {integrity: sha512-Q/T4w7roVOdHc+hLZhvZzcq8Q8RDmkjMx2XPY4tA9dfd01LWfknuRUe3e5oIPjkSCpru8R6DJJiBBJAUDTSS/g==}
     engines: {node: '>=22'}
 
   js-tokens@10.0.3:
@@ -2884,8 +2884,8 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  putout@42.30.0:
-    resolution: {integrity: sha512-lqMDKXPgj0uDaq3TlJJNQu8NxdXA66LaZhuZy1JZEEij1xXSYuclGFUJBpP/al9U8/2JfEO4XmvR1kMRnW1mQw==}
+  putout@42.31.0:
+    resolution: {integrity: sha512-QUUUWL6X7D6btxbYqOQUSK5B5eqrwUJRZ0XbrWR9GYMciv/Nql5ULA0VfHwsnNxC+7G6Jbh/X8MNYZR1KjFPpw==}
     engines: {node: '>=22.16'}
     hasBin: true
 
@@ -3617,7 +3617,7 @@ snapshots:
       montag: 2.0.3
       once: 1.4.0
       picomatch: 4.0.7
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       strip-ansi: 7.2.0
       table: 6.10.4
       try-catch: 4.1.1
@@ -3759,11 +3759,11 @@ snapshots:
       try-catch: 4.1.1
       try-to-catch: 4.1.0
 
-  '@putout/cli-choose-formatter@7.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/cli-choose-formatter@7.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/cli-choose': 4.0.0
       find-up: 8.0.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
   '@putout/cli-choose@4.0.0':
     dependencies:
@@ -3782,13 +3782,13 @@ snapshots:
       try-catch: 4.1.1
       try-to-catch: 4.1.0
 
-  '@putout/cli-process-file@7.2.0(eslint@10.17.0(supports-color@7.2.0))(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/cli-process-file@7.2.0(eslint@10.17.0(supports-color@7.2.0))(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/eslint': 6.1.1(eslint@10.17.0(supports-color@7.2.0))
       deepmerge: 4.3.1
       once: 1.4.0
-      putout: 42.30.0(supports-color@7.2.0)
-      samadhi: 4.0.4(putout@42.30.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
+      samadhi: 4.0.4(putout@42.31.0(supports-color@7.2.0))
       try-catch: 4.1.1
       try-to-catch: 4.1.0
     transitivePeerDependencies:
@@ -3809,19 +3809,19 @@ snapshots:
       fastest-levenshtein: 1.0.16
       just-kebab-case: 4.2.0
 
-  '@putout/compare@19.8.5':
+  '@putout/compare@19.9.0':
     dependencies:
       '@putout/babel': 5.10.9
       '@putout/engine-parser': 15.6.0
-      '@putout/operate': 15.12.0
+      '@putout/operate': 15.13.0
       '@putout/type-checker': 1.0.1
-      jessy: 5.0.1
+      jessy: 5.0.2
       nessy: 6.0.1
       obug: 3.0.0
 
-  '@putout/engine-loader@17.4.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/engine-loader@17.4.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
       try-to-catch: 4.1.0
 
@@ -3829,42 +3829,42 @@ snapshots:
     dependencies:
       '@putout/babel': 5.10.9
       '@putout/operator-watermark': 1.0.1
-      '@putout/printer': 18.58.0
+      '@putout/printer': 18.59.0
       align-spaces: 3.0.0
       estree-to-babel: 12.0.1
       nano-memoize: 3.0.16
       once: 1.4.0
       try-catch: 4.1.1
 
-  '@putout/engine-processor@16.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/engine-processor@16.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/engine-loader': 17.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/engine-loader': 17.4.0(putout@42.31.0(supports-color@7.2.0))
       once: 1.4.0
       picomatch: 4.0.7
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-to-catch: 4.1.0
 
-  '@putout/engine-reporter@8.0.8(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/engine-reporter@8.0.8(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/cli-choose-formatter': 7.0.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/cli-choose-formatter': 7.0.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/cli-keypress': 4.0.0
-      '@putout/engine-loader': 17.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/engine-loader': 17.4.0(putout@42.31.0(supports-color@7.2.0))
       fullstore: 4.0.3
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
       try-to-catch: 4.1.0
 
-  '@putout/engine-runner@28.7.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/engine-runner@28.7.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/compare': 19.8.5
+      '@putout/compare': 19.9.0
       '@putout/engine-parser': 15.6.0
-      '@putout/operate': 15.12.0
-      '@putout/operator-declare': 18.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operate': 15.13.0
+      '@putout/operator-declare': 18.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-json': 3.10.0
       '@putout/operator-watermark': 1.0.1
-      '@putout/plugin-filesystem': 13.6.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/plugin-filesystem': 13.7.0(putout@42.31.0(supports-color@7.2.0))
       fullstore: 4.0.3
       obug: 3.0.0
       once: 1.4.0
@@ -3880,151 +3880,153 @@ snapshots:
       try-catch: 4.1.1
       try-to-catch: 4.1.0
 
-  '@putout/formatter-codeframe@10.0.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-codeframe@10.0.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/formatter-json': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/formatter-json': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
       table: 6.10.4
 
-  '@putout/formatter-dump@7.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-dump@7.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/formatter-json': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/formatter-json': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
       table: 6.10.4
 
-  '@putout/formatter-frame@9.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-frame@9.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/formatter-codeframe': 10.0.2(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/formatter-codeframe': 10.0.2(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/formatter-json-lines@4.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-json-lines@4.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/formatter-json@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-json@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/formatter-memory@6.0.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-memory@6.0.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/formatter-dump': 7.0.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/formatter-dump': 7.0.0(putout@42.31.0(supports-color@7.2.0))
       chalk: 6.0.1
       cli-progress: 3.12.0
       format-io: 2.0.0
       montag: 2.0.3
       once: 1.4.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/formatter-progress-bar@6.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-progress-bar@6.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/formatter-dump': 7.0.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/formatter-dump': 7.0.0(putout@42.31.0(supports-color@7.2.0))
       chalk: 6.0.1
       cli-progress: 3.12.0
       once: 1.4.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/formatter-progress@7.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-progress@7.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/formatter-dump': 7.0.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/formatter-dump': 7.0.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/formatter-stream@7.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-stream@7.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       table: 6.10.4
 
-  '@putout/formatter-time@5.0.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/formatter-time@5.0.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/formatter-dump': 7.0.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/formatter-dump': 7.0.0(putout@42.31.0(supports-color@7.2.0))
       chalk: 6.0.1
       cli-progress: 3.12.0
       format-io: 2.0.0
       montag: 2.0.3
       once: 1.4.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       timer-node: 5.0.9
 
   '@putout/git-status-porcelain@3.0.0': {}
 
-  '@putout/operate@15.12.0':
+  '@putout/operate@15.13.0':
     dependencies:
       '@putout/babel': 5.10.9
+      '@putout/type-checker': 1.0.1
 
-  '@putout/operator-add-args@15.3.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-add-args@15.3.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/compare': 19.8.5
+      '@putout/compare': 19.9.0
       '@putout/engine-parser': 15.6.0
-      '@putout/types': 1.3.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/types': 1.3.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
   '@putout/operator-css@1.0.1':
     dependencies:
       happy-style: 1.0.10
 
-  '@putout/operator-declare@18.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-declare@18.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/compare': 19.8.5
+      '@putout/compare': 19.9.0
       '@putout/engine-parser': 15.6.0
-      '@putout/operate': 15.12.0
-      '@putout/types': 1.3.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/operate': 15.13.0
+      '@putout/type-checker': 1.0.1
+      '@putout/types': 1.3.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/operator-filesystem@11.4.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-filesystem@11.4.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/operate': 15.12.0
+      '@putout/operate': 15.13.0
       '@putout/operator-json': 3.10.0
       '@putout/traverse': 16.2.0
-      '@putout/types': 1.3.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/types': 1.3.0(putout@42.31.0(supports-color@7.2.0))
       fullstore: 4.0.3
       try-catch: 4.1.1
     transitivePeerDependencies:
       - putout
 
-  '@putout/operator-find-file-up@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-find-file-up@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/operator-ignore@6.3.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-ignore@6.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/operate': 15.12.0
+      '@putout/operate': 15.13.0
       '@putout/operator-json': 3.10.0
-      '@putout/types': 1.3.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/types': 1.3.0(putout@42.31.0(supports-color@7.2.0))
       picomatch: 4.0.7
     transitivePeerDependencies:
       - putout
 
   '@putout/operator-json@3.10.0': {}
 
-  '@putout/operator-jsx@3.1.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-jsx@3.1.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/operate': 15.12.0
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/operate': 15.13.0
+      putout: 42.31.0(supports-color@7.2.0)
 
   '@putout/operator-keyword@5.2.0': {}
 
-  '@putout/operator-markdown@1.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-markdown@1.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/operator-match-files@12.12.0(putout@42.30.0(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@putout/operator-match-files@12.12.0(putout@42.31.0(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@putout/babel': 5.10.9
       '@putout/engine-parser': 15.6.0
       '@putout/operator-css': 1.0.1
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-json': 3.10.0
       '@putout/processor-json': 10.3.0
       '@putout/processor-markdown': 14.2.2(supports-color@7.2.0)
       '@putout/processor-toml': 1.4.0
       '@putout/processor-yaml': 10.0.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
     transitivePeerDependencies:
       - supports-color
@@ -4033,41 +4035,42 @@ snapshots:
     dependencies:
       '@putout/babel': 5.10.9
 
-  '@putout/operator-regexp@5.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-regexp@5.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
+      '@putout/type-checker': 1.0.1
       jsesc: 3.1.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       regexp-tree: 0.1.27
 
-  '@putout/operator-remove-files@1.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-remove-files@1.2.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/types': 1.3.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/types': 1.3.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/operator-rename-files@6.2.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-rename-files@6.2.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
   '@putout/operator-rename-properties@1.0.1':
     dependencies:
-      '@putout/operate': 15.12.0
+      '@putout/operate': 15.13.0
       '@putout/operator-json': 3.10.0
 
-  '@putout/operator-sort-ignore@2.4.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-sort-ignore@2.4.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/operate': 15.12.0
+      '@putout/operate': 15.13.0
       '@putout/operator-json': 3.10.0
-      '@putout/types': 1.3.0(putout@42.30.0(supports-color@7.2.0))
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/types': 1.3.0(putout@42.31.0(supports-color@7.2.0))
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/operator-sort-properties@1.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/operator-sort-properties@1.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      '@putout/operate': 15.12.0
+      '@putout/operate': 15.13.0
       '@putout/operator-json': 3.10.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
   '@putout/operator-type-checker@1.4.0':
     dependencies:
@@ -4082,420 +4085,421 @@ snapshots:
       '@putout/babel': 5.10.9
       wraptile: 3.0.0
 
-  '@putout/plugin-apply-arrow@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-arrow@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-at@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-at@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-cause@1.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-cause@1.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-dot-notation@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-dot-notation@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-flat-map@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-flat-map@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-global-this@2.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-global-this@2.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-overrides@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-overrides@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-push@1.3.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-push@1.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-shorthand-properties@8.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-shorthand-properties@8.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-starts-with@2.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-starts-with@2.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-template-literals@6.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-template-literals@6.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-to-reversed@1.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-to-reversed@1.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-apply-to-sorted@1.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-apply-to-sorted@1.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-arguments@2.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-arguments@2.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-assignment@3.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-assignment@3.2.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-browserlist@2.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-browserlist@2.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-conditions@9.2.6(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-conditions@9.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-concat-to-flat@2.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-concat-to-flat@2.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-index-of-to-includes@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-index-of-to-includes@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-object-entries-to-array-entries@4.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-object-entries-to-array-entries@4.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-object-entries-to-object-keys@1.0.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-object-entries-to-object-keys@1.0.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-object-keys-to-object-entries@1.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-object-keys-to-object-entries@1.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-quotes-to-backticks@5.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-quotes-to-backticks@5.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-template-to-string@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-template-to-string@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-convert-to-arrow-function@5.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-convert-to-arrow-function@5.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-coverage@3.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-coverage@3.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       just-camel-case: 6.2.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-declare-before-reference@10.6.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-declare-before-reference@10.7.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-declare@8.6.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-declare@8.6.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-destructuring@2.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-destructuring@2.2.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-docker@1.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-docker@1.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-eslint@16.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-eslint@16.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-esm@10.12.4(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-esm@10.13.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       parse-import-specifiers: 1.0.3
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
 
-  '@putout/plugin-extract-sequence-expressions@4.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-extract-sequence-expressions@4.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-filesystem@13.6.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-filesystem@13.7.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/operate': 15.12.0
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operate': 15.13.0
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-json': 3.10.0
-      putout: 42.30.0(supports-color@7.2.0)
+      '@putout/type-checker': 1.0.1
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-for-of@12.8.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-for-of@12.9.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-generators@2.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-generators@2.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       fullstore: 3.0.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-github@21.3.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-github@21.4.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-gitignore@7.0.4(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-gitignore@7.0.4(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-labels@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-labels@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       fullstore: 4.0.3
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-logical-expressions@9.4.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-logical-expressions@9.4.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-madrun@24.4.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-madrun@24.5.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-markdown@1.5.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-markdown@1.5.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
 
-  '@putout/plugin-math@6.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-math@6.2.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-maybe@5.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-maybe@5.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-merge-duplicate-functions@4.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-merge-duplicate-functions@4.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-montag@5.2.5(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-montag@5.2.5(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-new@5.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-new@5.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-nodejs@22.0.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-nodejs@22.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       just-camel-case: 6.2.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
 
-  '@putout/plugin-npmignore@8.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-npmignore@8.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-optional-chaining@3.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-optional-chaining@3.2.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-package-json@11.3.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-package-json@11.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-parens@6.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-parens@6.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-promises@20.5.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-promises@20.5.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-putout-config@12.3.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-putout-config@12.3.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-putout@29.41.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-putout@29.42.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       just-camel-case: 6.2.0
       just-kebab-case: 4.2.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       regexp.escape: 2.0.1
       try-catch: 4.1.1
 
-  '@putout/plugin-regexp@14.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-regexp@14.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       regexp-tree: 0.1.27
       try-catch: 4.1.1
 
-  '@putout/plugin-remove-console@7.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-console@7.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-debugger@9.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-debugger@9.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-duplicate-case@5.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-duplicate-case@5.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-duplicate-elements@1.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-duplicate-elements@1.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-duplicate-keys@9.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-duplicate-keys@9.2.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-empty@16.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-empty@16.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-iife@5.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-iife@5.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-nested-blocks@10.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-nested-blocks@10.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-unreachable-code@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-unreachable-code@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-unused-expressions@13.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-unused-expressions@13.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-unused-private-fields@4.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-unused-private-fields@4.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-array-constructor@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-array-constructor@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-array-entries@2.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-array-entries@2.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-array@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-array@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-assign@2.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-assign@2.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-computed@1.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-computed@1.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-constructor@4.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-constructor@4.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-continue@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-continue@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-delete@3.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-delete@3.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-escape@10.2.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-escape@10.2.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       emoji-regex: 11.0.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-functions@6.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-functions@6.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-map@3.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-map@3.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-object-from-entries@1.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-object-from-entries@1.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-operand@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-operand@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-push@3.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-push@3.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-replace@2.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-replace@2.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-remove-useless-template-expressions@3.0.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-remove-useless-template-expressions@3.0.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-return@4.3.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-return@4.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-simplify-ternary@9.1.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-simplify-ternary@9.1.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-spread@3.2.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-spread@3.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-tape@21.22.3(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-tape@21.23.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
 
-  '@putout/plugin-try-catch@8.3.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-try-catch@8.4.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-type-checker@2.4.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-type-checker@2.7.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-types@10.7.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-types@10.7.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-typescript@13.2.3(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-typescript@13.2.3(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-variables@2.8.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-variables@2.9.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/plugin-webpack@4.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/plugin-webpack@4.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
-  '@putout/printer@18.58.0':
+  '@putout/printer@18.59.0':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/compare': 19.8.5
-      '@putout/operate': 15.12.0
+      '@putout/compare': 19.9.0
+      '@putout/operate': 15.13.0
       '@putout/operator-json': 3.10.0
       '@putout/type-checker': 1.0.1
       fullstore: 4.0.3
-      jessy: 5.0.1
+      jessy: 5.0.2
       just-snake-case: 3.2.0
       parse-import-specifiers: 1.0.3
       rendy: 5.0.3
 
-  '@putout/processor-css@13.3.2(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/processor-css@13.3.2(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/operator-css': 1.0.1
       '@putout/operator-json': 3.10.0
-      '@stylistic/stylelint-plugin': 6.1.0(stylelint@18.3.0)
+      '@stylistic/stylelint-plugin': 6.1.1(stylelint@18.3.0)
       align-spaces: 3.0.0
       cosmiconfig: 10.0.1
       deepmerge: 4.3.1
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       stylelint: 18.3.0
       stylelint-config-standard: 41.1.0(stylelint@18.3.0)
 
@@ -4505,10 +4509,10 @@ snapshots:
       dockerfile-ast: 0.7.1
       try-catch: 4.1.1
 
-  '@putout/processor-filesystem@8.0.1(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/processor-filesystem@8.0.1(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/cli-filesystem': 3.0.0
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-json': 3.10.0
     transitivePeerDependencies:
       - putout
@@ -4517,9 +4521,9 @@ snapshots:
     dependencies:
       '@putout/operator-json': 3.10.0
 
-  '@putout/processor-javascript@5.0.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/processor-javascript@5.0.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
   '@putout/processor-json@10.3.0':
     dependencies:
@@ -4563,17 +4567,17 @@ snapshots:
   '@putout/traverse@16.2.0':
     dependencies:
       '@putout/babel': 5.10.9
-      '@putout/compare': 19.8.5
+      '@putout/compare': 19.9.0
 
   '@putout/type-checker@1.0.1':
     dependencies:
       '@putout/babel': 5.10.9
-      jessy: 5.0.1
+      jessy: 5.0.2
 
-  '@putout/types@1.3.0(putout@42.30.0(supports-color@7.2.0))':
+  '@putout/types@1.3.0(putout@42.31.0(supports-color@7.2.0))':
     dependencies:
       '@putout/babel': 5.10.9
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
 
   '@sec-ant/readable-stream@0.4.1': {}
 
@@ -4617,7 +4621,7 @@ snapshots:
     optionalDependencies:
       eslint: 10.17.0(supports-color@7.2.0)
 
-  '@stylistic/stylelint-plugin@6.1.0(stylelint@18.3.0)':
+  '@stylistic/stylelint-plugin@6.1.1(stylelint@18.3.0)':
     dependencies:
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-tokenizer': 4.0.3
@@ -5179,7 +5183,7 @@ snapshots:
       eslint: 10.17.0(supports-color@7.2.0)
       eslint-compat-utils: 0.5.1(eslint@10.17.0(supports-color@7.2.0))
 
-  eslint-plugin-jsdoc@65.9.3(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2):
+  eslint-plugin-jsdoc@65.10.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@7.1.2):
     dependencies:
       '@es-joy/escodegen': 5.0.1
       '@es-joy/jsdoccomment': 1.2.14
@@ -5382,9 +5386,9 @@ snapshots:
       flatted: 3.6.1
       hookified: 3.3.1
 
-  flatlint@5.11.4(putout@42.30.0(supports-color@7.2.0)):
+  flatlint@5.11.4(putout@42.31.0(supports-color@7.2.0)):
     dependencies:
-      '@putout/engine-loader': 17.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/engine-loader': 17.4.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-keyword': 5.2.0
       js-tokens: 10.0.3
       montag: 2.0.3
@@ -5489,16 +5493,16 @@ snapshots:
 
   goldstein@7.4.2(supports-color@7.2.0):
     dependencies:
-      '@putout/plugin-declare': 8.6.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-logical-expressions': 9.4.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-try-catch': 8.3.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/printer': 18.58.0
+      '@putout/plugin-declare': 8.6.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-logical-expressions': 9.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-try-catch': 8.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/printer': 18.59.0
       acorn: 8.19.2
       acorn-loose: 8.5.2
       acorn-typescript: 1.4.13(acorn@8.19.2)
       estree-to-babel: 12.0.1
       estree-util-attach-comments: 3.0.0
-      putout: 42.30.0(supports-color@7.2.0)
+      putout: 42.31.0(supports-color@7.2.0)
       try-catch: 4.1.1
     transitivePeerDependencies:
       - supports-color
@@ -5511,7 +5515,7 @@ snapshots:
     dependencies:
       '@putout/babel': 5.10.9
       '@putout/operator-json': 3.10.0
-      '@putout/printer': 18.58.0
+      '@putout/printer': 18.59.0
       '@putout/type-checker': 1.0.1
       redstd: 1.1.0
       remark-frontmatter: 5.0.0(supports-color@7.2.0)
@@ -5525,7 +5529,7 @@ snapshots:
     dependencies:
       '@putout/babel': 5.10.9
       '@putout/operator-json': 3.10.0
-      '@putout/printer': 18.58.0
+      '@putout/printer': 18.59.0
       css-tree: 3.2.1
       redstd: 1.1.0
 
@@ -5724,7 +5728,7 @@ snapshots:
       html-escaper: 2.0.2
       istanbul-lib-report: 3.0.1
 
-  jessy@5.0.1: {}
+  jessy@5.0.2: {}
 
   js-tokens@10.0.3: {}
 
@@ -6293,158 +6297,159 @@ snapshots:
 
   punycode@2.3.1: {}
 
-  putout@42.30.0(supports-color@7.2.0):
+  putout@42.31.0(supports-color@7.2.0):
     dependencies:
       '@putout/babel': 5.10.9
       '@putout/cli-cache': 6.0.2
-      '@putout/cli-choose-formatter': 7.0.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/cli-choose-formatter': 7.0.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/cli-keypress': 4.0.0
       '@putout/cli-match': 3.0.1
-      '@putout/cli-process-file': 7.2.0(eslint@10.17.0(supports-color@7.2.0))(putout@42.30.0(supports-color@7.2.0))
+      '@putout/cli-process-file': 7.2.0(eslint@10.17.0(supports-color@7.2.0))(putout@42.31.0(supports-color@7.2.0))
       '@putout/cli-ruler': 5.0.0
       '@putout/cli-staged': 3.0.0
       '@putout/cli-validate-args': 2.0.0
-      '@putout/compare': 19.8.5
-      '@putout/engine-loader': 17.4.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/compare': 19.9.0
+      '@putout/engine-loader': 17.4.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/engine-parser': 15.6.0
-      '@putout/engine-processor': 16.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/engine-reporter': 8.0.8(putout@42.30.0(supports-color@7.2.0))
-      '@putout/engine-runner': 28.7.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-codeframe': 10.0.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-dump': 7.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-frame': 9.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-json': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-json-lines': 4.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-memory': 6.0.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-progress': 7.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-progress-bar': 6.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-stream': 7.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/formatter-time': 5.0.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operate': 15.12.0
-      '@putout/operator-add-args': 15.3.1(putout@42.30.0(supports-color@7.2.0))
+      '@putout/engine-processor': 16.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/engine-reporter': 8.0.8(putout@42.31.0(supports-color@7.2.0))
+      '@putout/engine-runner': 28.7.2(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-codeframe': 10.0.2(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-dump': 7.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-frame': 9.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-json': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-json-lines': 4.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-memory': 6.0.2(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-progress': 7.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-progress-bar': 6.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-stream': 7.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/formatter-time': 5.0.2(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operate': 15.13.0
+      '@putout/operator-add-args': 15.3.1(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-css': 1.0.1
-      '@putout/operator-declare': 18.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-filesystem': 11.4.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-find-file-up': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-ignore': 6.3.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operator-declare': 18.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-filesystem': 11.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-find-file-up': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-ignore': 6.3.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-json': 3.10.0
-      '@putout/operator-jsx': 3.1.1(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operator-jsx': 3.1.1(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-keyword': 5.2.0
-      '@putout/operator-markdown': 1.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-match-files': 12.12.0(putout@42.30.0(supports-color@7.2.0))(supports-color@7.2.0)
+      '@putout/operator-markdown': 1.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-match-files': 12.12.0(putout@42.31.0(supports-color@7.2.0))(supports-color@7.2.0)
       '@putout/operator-parens': 4.1.0
-      '@putout/operator-regexp': 5.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-remove-files': 1.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-rename-files': 6.2.1(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operator-regexp': 5.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-remove-files': 1.2.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-rename-files': 6.2.1(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-rename-properties': 1.0.1
-      '@putout/operator-sort-ignore': 2.4.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/operator-sort-properties': 1.0.1(putout@42.30.0(supports-color@7.2.0))
+      '@putout/operator-sort-ignore': 2.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/operator-sort-properties': 1.0.1(putout@42.31.0(supports-color@7.2.0))
       '@putout/operator-type-checker': 1.4.0
       '@putout/operator-wasm': 1.0.0
-      '@putout/plugin-apply-arrow': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-at': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-cause': 1.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-dot-notation': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-flat-map': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-global-this': 2.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-overrides': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-push': 1.3.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-shorthand-properties': 8.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-starts-with': 2.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-template-literals': 6.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-to-reversed': 1.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-apply-to-sorted': 1.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-arguments': 2.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-assignment': 3.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-browserlist': 2.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-conditions': 9.2.6(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-concat-to-flat': 2.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-index-of-to-includes': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-object-entries-to-array-entries': 4.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-object-entries-to-object-keys': 1.0.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-object-keys-to-object-entries': 1.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-quotes-to-backticks': 5.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-template-to-string': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-convert-to-arrow-function': 5.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-coverage': 3.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-declare': 8.6.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-declare-before-reference': 10.6.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-destructuring': 2.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-docker': 1.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-eslint': 16.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-esm': 10.12.4(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-extract-sequence-expressions': 4.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-filesystem': 13.6.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-for-of': 12.8.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-generators': 2.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-github': 21.3.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-gitignore': 7.0.4(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-labels': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-logical-expressions': 9.4.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-madrun': 24.4.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-markdown': 1.5.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-math': 6.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-maybe': 5.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-merge-duplicate-functions': 4.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-montag': 5.2.5(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-new': 5.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-nodejs': 22.0.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-npmignore': 8.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-optional-chaining': 3.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-package-json': 11.3.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-parens': 6.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-promises': 20.5.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-putout': 29.41.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-putout-config': 12.3.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-regexp': 14.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-console': 7.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-debugger': 9.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-duplicate-case': 5.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-duplicate-elements': 1.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-duplicate-keys': 9.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-empty': 16.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-iife': 5.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-nested-blocks': 10.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-unreachable-code': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-unused-expressions': 13.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-unused-private-fields': 4.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-array': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-array-constructor': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-array-entries': 2.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-assign': 2.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-computed': 1.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-constructor': 4.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-continue': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-delete': 3.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-escape': 10.2.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-functions': 6.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-map': 3.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-object-from-entries': 1.0.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-operand': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-push': 3.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-replace': 2.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-remove-useless-template-expressions': 3.0.2(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-return': 4.3.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-simplify-ternary': 9.1.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-spread': 3.2.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-tape': 21.22.3(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-try-catch': 8.3.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-type-checker': 2.4.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-types': 10.7.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-typescript': 13.2.3(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-variables': 2.8.1(putout@42.30.0(supports-color@7.2.0))
-      '@putout/plugin-webpack': 4.0.0(putout@42.30.0(supports-color@7.2.0))
-      '@putout/processor-css': 13.3.2(putout@42.30.0(supports-color@7.2.0))
+      '@putout/plugin-apply-arrow': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-at': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-cause': 1.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-dot-notation': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-flat-map': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-global-this': 2.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-overrides': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-push': 1.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-shorthand-properties': 8.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-starts-with': 2.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-template-literals': 6.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-to-reversed': 1.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-apply-to-sorted': 1.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-arguments': 2.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-assignment': 3.2.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-browserlist': 2.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-conditions': 9.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-concat-to-flat': 2.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-index-of-to-includes': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-object-entries-to-array-entries': 4.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-object-entries-to-object-keys': 1.0.2(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-object-keys-to-object-entries': 1.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-quotes-to-backticks': 5.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-template-to-string': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-convert-to-arrow-function': 5.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-coverage': 3.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-declare': 8.6.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-declare-before-reference': 10.7.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-destructuring': 2.2.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-docker': 1.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-eslint': 16.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-esm': 10.13.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-extract-sequence-expressions': 4.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-filesystem': 13.7.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-for-of': 12.9.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-generators': 2.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-github': 21.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-gitignore': 7.0.4(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-labels': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-logical-expressions': 9.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-madrun': 24.5.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-markdown': 1.5.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-math': 6.2.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-maybe': 5.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-merge-duplicate-functions': 4.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-montag': 5.2.5(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-new': 5.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-nodejs': 22.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-npmignore': 8.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-optional-chaining': 3.2.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-package-json': 11.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-parens': 6.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-promises': 20.5.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-putout': 29.42.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-putout-config': 12.3.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-regexp': 14.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-console': 7.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-debugger': 9.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-duplicate-case': 5.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-duplicate-elements': 1.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-duplicate-keys': 9.2.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-empty': 16.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-iife': 5.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-nested-blocks': 10.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-unreachable-code': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-unused-expressions': 13.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-unused-private-fields': 4.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-array': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-array-constructor': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-array-entries': 2.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-assign': 2.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-computed': 1.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-constructor': 4.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-continue': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-delete': 3.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-escape': 10.2.2(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-functions': 6.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-map': 3.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-object-from-entries': 1.0.1(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-operand': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-push': 3.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-replace': 2.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-remove-useless-template-expressions': 3.0.2(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-return': 4.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-simplify-ternary': 9.1.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-spread': 3.3.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-tape': 21.23.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-try-catch': 8.4.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-type-checker': 2.7.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-types': 10.7.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-typescript': 13.2.3(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-variables': 2.9.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/plugin-webpack': 4.0.0(putout@42.31.0(supports-color@7.2.0))
+      '@putout/processor-css': 13.3.2(putout@42.31.0(supports-color@7.2.0))
       '@putout/processor-docker': 1.2.2
-      '@putout/processor-filesystem': 8.0.1(putout@42.30.0(supports-color@7.2.0))
+      '@putout/processor-filesystem': 8.0.1(putout@42.31.0(supports-color@7.2.0))
       '@putout/processor-ignore': 7.0.0
-      '@putout/processor-javascript': 5.0.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/processor-javascript': 5.0.0(putout@42.31.0(supports-color@7.2.0))
       '@putout/processor-json': 10.3.0
       '@putout/processor-markdown': 14.2.2(supports-color@7.2.0)
       '@putout/processor-toml': 1.4.0
       '@putout/processor-yaml': 10.0.0
       '@putout/traverse': 16.2.0
-      '@putout/types': 1.3.0(putout@42.30.0(supports-color@7.2.0))
+      '@putout/type-checker': 1.0.1
+      '@putout/types': 1.3.0(putout@42.31.0(supports-color@7.2.0))
       ajv: 8.20.0
       ci-info: 4.5.0
       deepmerge: 4.3.1
@@ -6766,10 +6771,10 @@ snapshots:
       es-errors: 1.3.0
       is-regex: 1.2.1
 
-  samadhi@4.0.4(putout@42.30.0(supports-color@7.2.0)):
+  samadhi@4.0.4(putout@42.31.0(supports-color@7.2.0)):
     dependencies:
       '@putout/quick-lint': 2.1.0
-      flatlint: 5.11.4(putout@42.30.0(supports-color@7.2.0))
+      flatlint: 5.11.4(putout@42.31.0(supports-color@7.2.0))
       goldstein: 7.4.2(supports-color@7.2.0)
       try-catch: 4.1.1
     transitivePeerDependencies:
