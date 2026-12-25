@@ -112,6 +112,9 @@ export type AttributePair = [Pieces | string, string];
 export interface AttributeObject {
   [key: string]: string;
 }
+export interface NamespaceObject {
+  [prefix: string]: string;
+}
 
 /**
  * Bind a prefix to a URI for this element and its children.
@@ -121,6 +124,43 @@ export type NamespaceBinding = [prefix: string, uri: string];
 
 function hasNS(pieces: Pieces): pieces is NamespacePieces {
   return Boolean(pieces.ns);
+}
+
+function toPieces(
+  name: string,
+  ns?: NamespaceBinding[] | NamespaceObject
+): Pieces {
+  const parts = name.split(':');
+  switch (parts.length) {
+    case 1:
+      return {local: name};
+    case 2: {
+      const [prefix, local] = parts;
+      if (ns) {
+        for (const n of pairs(ns)) {
+          if (n[0] === prefix) {
+            return {prefix, local, ns: n[1]};
+          }
+        }
+      }
+      return {prefix, local}; // Look up prefix later.
+    }
+    default:
+      throw new Error(`Invalid name, too many colons: "${name}"`);
+  }
+}
+
+function pairs<S, T>(
+  obj: [S, T][] | {[key: string]: T}
+): [S | string, T][] {
+  if (Array.isArray(obj)) {
+    return obj;
+  }
+  const ret: [string, T][] = [];
+  for (const e of Object.entries(obj)) {
+    ret.push(e);
+  }
+  return ret;
 }
 
 /**
@@ -201,7 +241,11 @@ export abstract class Node {
    */
   public [Symbol.for('nodejs.util.inspect.custom')](depth?: number, options?: InspectContext): string {
     const opts: MaybeStylized = {...options, depth};
-    return `{${color(this.constructor.name, CLASS, opts)} ${this.toString(opts).trimStart()}}`;
+    let val = this.toString(opts).trimStart();
+    if (val) {
+      val = ` ${val}`;
+    }
+    return `{${color(this.constructor.name, CLASS, opts)}${val}}`;
   }
 
   /**
@@ -216,9 +260,9 @@ export abstract class Node {
    */
   public get(pattern: string | XPath, context: Node = this): XPathResult {
     if (typeof pattern === 'string') {
-      return new XPath(pattern).execute(context || this);
+      return new XPath(pattern).execute(context);
     } else if (pattern instanceof XPath) {
-      return pattern.execute(context || this);
+      return pattern.execute(context);
     }
     throw new TypeError('Pattern must be string or XPath');
   }
@@ -284,12 +328,93 @@ export abstract class ParentNode extends Node {
   }
 
   /**
+   * Creates an instance of Element in this document.
+   *
+   * @param name If a string, the local name.
+   * @param attribs List of name/value pairs for attributes, or options
+   *   object.
+   * @param ns List of prefix/URI pairs for namespaces that are declared in
+   *   this element.  If this is undefined, some heuristics will be performed
+   *   to attempt to put namespace declarations in the right place for element
+   *   and attribute names that are specified in Pieces.  DomParser always
+   *   specifies an ns list even if it is correctly empty.
+   * @returns The created element.
+   * @throws On invalid name or prefix.
+   */
+  public el(
+    name: string | Pieces,
+    attribs: AttributePair[] | AttributeObject = [],
+    ns?: NamespaceBinding[]
+  ): Element {
+    if (typeof name === 'string') {
+      name = toPieces(name, ns);
+      if (name.prefix && !name.ns) {
+        if (this instanceof Element) {
+          name.ns = this.uriForPrefix(name.prefix);
+        }
+        if (!name.ns) {
+          throw new Error(`Unknown prefix: "${name.prefix}"`);
+        }
+      }
+    }
+    const asArray: AttributePair[] = pairs(attribs).map(([nm, value]) => {
+      if (typeof nm === 'string') {
+        nm = toPieces(nm, ns);
+        if (nm.prefix && !nm.ns) {
+          if (this instanceof Element) {
+            nm.ns = this.uriForPrefix(nm.prefix);
+          }
+          if (!nm.ns) {
+            throw new Error(`Unknown prefix: "${nm.prefix}"`);
+          }
+        }
+      }
+      return [nm, value];
+    });
+
+    return this.add(new Element(name, asArray, ns, this.document));
+  }
+
+  /**
+   * Creates an instance of Text in this document.
+   *
+   * @param str The unescaped text.
+   * @returns Text instance.
+   */
+  public txt(str: string): Text {
+    return this.add(new Text(str, this.document));
+  }
+
+  /**
+   * Creates an instance of Comment in this document.
+   *
+   * @param str The text of the comment.
+   * @returns Comment instance.
+   */
+  public comment(str: string): Comment {
+    return this.add(new Comment(str, this.document));
+  }
+
+  /**
+   * Create a CdataSection in this document, with optional Text child.
+   * @param str If provided, add a text section to the cdata.
+   * @returns CdataSection instance.
+   */
+  public cdata(str?: string): CdataSection {
+    const cd = new CdataSection(this.document);
+    if (typeof str === 'string') {
+      cd.txt(str);
+    }
+    return this.add(cd);
+  }
+
+  /**
    * Add a child node.  Side effect: sets the parent of the added node.
    *
    * @param node The node to add.
    * @returns The added node.
    */
-  public add(node: Node): Node;
+  public add<T extends Node>(node: T): T;
   public add(first: Node, second: Node, ...rest: Node[]): Node[];
   public add(...nodes: Node[]): Node[] | Node {
     const res: Node[] = [];
@@ -298,7 +423,10 @@ export abstract class ParentNode extends Node {
         const prev = this.children[this.children.length - 1];
         if (Text.isText(prev)) {
           prev.txt += node.txt;
-          return prev;
+          if (res.every(r => r !== prev)) {
+            res.push(prev);
+          }
+          continue;
         }
       }
 
@@ -415,6 +543,14 @@ export abstract class ParentNode extends Node {
     }
   }
 
+  public delete(n: Node): void {
+    const i = this.children.indexOf(n);
+    if (i < 0) {
+      throw new Error('Node not found');
+    }
+    this.children.splice(i, 1);
+  }
+
   /**
    * Convert the node to a string containing representations of all of the
    * children of this node.  Override this and call super as needed.
@@ -479,62 +615,47 @@ export class Document extends ParentNode {
     const doc = new Document();
     doc.html = true;
     doc.add(new DoctypeDecl('html'));
-    doc.add(new Element('html'));
+    doc.el('html');
     return doc;
   }
 
   /**
-   * Creates an instance of Element in this document.
+   * Add a child node.  Side effect: sets the parent of the added node.
    *
-   * @param name If a string, the local name.
-   * @param attribs List of name/value pairs for attributes, or options
-   *   object.
-   * @param ns List of prefix/URI pairs for namespaces that are declared in
-   *   this element.  If this is undefined, some heuristics will be performed
-   *   to attempt to put namespace declarations in the right place for element
-   *   and attribute names that are specified in Pieces.  DomParser always
-   *   specifies an ns list even if it is correctly empty.
-   * @returns The created element.
+   * @param node The node to add.
+   * @returns The added node.
    */
-  public el(
-    name: string | Pieces,
-    attribs: AttributePair[] | AttributeObject = [],
-    ns?: NamespaceBinding[]
-  ): Element {
-    return new Element(name, attribs, ns, this);
-  }
-
-  /**
-   * Creates an instance of Text in this document.
-   *
-   * @param str The unescaped text.
-   * @returns Text instance.
-   */
-  public txt(str: string): Text {
-    return new Text(str, this);
-  }
-
-  /**
-   * Creates an instance of Comment in this document.
-   *
-   * @param str The text of the comment.
-   * @returns Comment instance.
-   */
-  public comment(str: string): Comment {
-    return new Comment(str, this);
-  }
-
-  /**
-   * Create a CdataSection in this document, with optional Text child.
-   * @param str If provided, add a text section to the cdata.
-   * @returns CdataSection instance.
-   */
-  public cdata(str?: string): CdataSection {
-    const cd = new CdataSection(this);
-    if (typeof str === 'string') {
-      cd.add(this.txt(str));
+  public override add<T extends Node>(node: T): T;
+  public override add(first: Node, second: Node, ...rest: Node[]): Node[];
+  public override add(...nodes: Node[]): Node[] | Node {
+    for (const n of nodes) {
+      if (n instanceof Element) {
+        if (this.root) {
+          throw new Error('Aready has docuemnt root');
+        }
+      } else if (n instanceof Text) {
+        if (!/^\s*$/.test(n.txt)) {
+          // TODO: XML 1.1 adds #x85 and #x2028
+          throw new Error('Non-whitespace child of document');
+        }
+      } else if (
+        !(n instanceof Comment) &&
+        !(n instanceof ProcessingInstruction) &&
+        !n.constructor.name.includes('Decl')
+      ) {
+        throw new Error(`Invalid document child: ${n.constructor.name}`);
+      }
     }
-    return cd;
+    switch (nodes.length) {
+      case 0:
+        throw new Error('Empty node list');
+      case 1:
+        return super.add(nodes[0]);
+      case 2:
+        return super.add(nodes[0], nodes[1]);
+      default:
+        return super.add(nodes[0], nodes[1], ...nodes.slice(2));
+    }
   }
 
   /**
@@ -604,20 +725,19 @@ export class Element extends ParentNode {
   public constructor(
     name: string | Pieces,
     attribs: AttributePair[] | AttributeObject = [],
-    ns?: NamespaceBinding[],
+    ns?: NamespaceBinding[] | NamespaceObject,
     doc: Document | null = null
   ) {
     super(doc);
 
     this.name = (typeof name === 'string') ? {local: name} : name;
 
-    this.att = Array.isArray(attribs) ?
-      attribs.map(([n, v]) => new Attribute(n, v, this.document)) :
-      this.att = Object.entries(attribs)
-        .map(([k, v]) => new Attribute({local: k}, v, this.document));
+    this.att = pairs(attribs).map(
+      ([n, v]) => new Attribute(n, v, this.document)
+    );
 
     if (ns) {
-      this.ns = ns.map(
+      this.ns = pairs(ns).map(
         ([prefix, uri]) => new Namespace(prefix, uri, this.document)
       );
     } else {
@@ -751,17 +871,28 @@ export class Element extends ParentNode {
    * @returns True if in scope.
    */
   public nsInScope(ns: Namespace): boolean {
+    return this.uriForPrefix(ns.prefix) === ns.uri;
+  }
+
+  public uriForPrefix(prefix: string): string | undefined {
     for (
       // eslint-disable-next-line @typescript-eslint/no-this-alias
       let parent: Node | null = this;
       parent instanceof Element;
-      {parent} = parent
+      ({parent} = (parent as ParentNode))
     ) {
-      if (parent.ns.find(n => n.equal(ns))) {
-        return true;
+      for (const n of parent.pendingNS) {
+        if (n.prefix === prefix) {
+          return n.uri;
+        }
+      }
+      for (const n of parent.ns) {
+        if (n.prefix === prefix) {
+          return n.uri;
+        }
       }
     }
-    return this.pendingNS.some(n => n.equal(ns));
+    return undefined;
   }
 
   /**
@@ -1659,7 +1790,7 @@ export class AttlistDecl extends ParentNode {
    * @param node The node to add.
    * @returns The added node.
    */
-  public override add(node: Node): Node;
+  public override add<T extends Node>(node: T): T;
   public override add(first: Node, second: Node, ...rest: Node[]): Node[];
   public override add(...nodes: Node[]): Node | Node[] {
     assert(nodes.length === 1, 'Add AttlistDecl one at a time.');

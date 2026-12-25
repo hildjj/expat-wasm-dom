@@ -96,23 +96,41 @@ test('Document', t => {
   const doc = new dom.Document();
   t.assert.deepEqual(doc.first('/'), doc);
   doc.add(new dom.Element('foo'));
+  t.assert.throws(() => doc.el('bar'), {message: 'Aready has docuemnt root'});
+  t.assert.throws(() => doc.txt('boo'), {message: 'Non-whitespace child of document'});
+  t.assert.throws(() => doc.cdata('ha'), {message: 'Invalid document child: CdataSection'});
+  t.assert.throws(() => doc.add(), {message: 'Empty node list'});
 
   t.assert.deepEqual(doc.get('/'), [doc]);
   t.assert.deepEqual(doc.first('/'), doc);
   t.assert.deepEqual(doc.first('/', doc), doc);
   t.assert.deepEqual(doc.first('/', doc.root), doc);
+  t.assert.deepEqual(doc.first('/', null), doc);
 
   const d = new dom.Document();
-  const boo = d.add(doc.el('boo'));
-  const children = boo.add(
-    d.el('a'),
-    d.txt('b'),
-    d.cdata('meh'),
-    d.comment('muh')
-  );
-  t.assert.ok(Array.isArray(children));
-  t.assert.equal(children.length, 4);
+  const boo = d.el('boo');
+  boo.el('a');
+  boo.txt('b');
+  boo.cdata('meh');
+  boo.comment('muh');
   t.assert.equal(d.toString(), '<boo><a/>b<![CDATA[meh]]><!--muh--></boo>');
+
+  const d2 = new dom.Document();
+  const res = d2.add(
+    new dom.ProcessingInstruction('html', undefined, d2),
+    new dom.Text('\n')
+  );
+  t.assert.ok(Array.isArray(res));
+  t.assert.equal(res.length, 2);
+  const txt = d2.add(
+    new dom.Text(' \n '),
+    new dom.Text(' \r\n '),
+    new dom.Text(' \t\f\v ')
+
+    // XML 1.1 adds #x85 and #x2028, but we only do 1.0r5.
+    // new dom.Text(' \x85 ')
+  );
+  t.assert.equal(txt.length, 1);
 });
 
 test('Attribute', t => {
@@ -223,6 +241,8 @@ test('Namespace', t => {
   t.assert.equal(ns.document, doc);
   t.assert.equal(ns.uri, 'bbb');
   t.assert.equal(ns.prefix, 'b');
+  t.assert.ok(ns.equal(ns));
+  t.assert.ok(ns.equal(new dom.Namespace({prefix: 'b', ns: 'bbb'})));
 });
 
 test('compare ns', t => {
@@ -270,6 +290,30 @@ test('pendingNS', t => {
   e.add(a);
   t.assert.deepEqual(a.pendingNS, []);
   t.assert.equal(a.toString(), '<foo xmlns:a="aaa" a:b="c"/>');
+});
+
+test('affordances', t => {
+  const d = new dom.Document();
+  const bar = d.el('f:foo', {'f:bar': 'baz'}, {f: 'fff'})
+    .el('f:bar', {'f:baz': 'boo'});
+
+  bar.el('f:bob', {}, []);
+  t.assert.equal(d.toString(), '<f:foo xmlns:f="fff" f:bar="baz"><f:bar f:baz="boo"><f:bob/></f:bar></f:foo>');
+
+  t.assert.throws(
+    () => d.root.el('a:b:c'),
+    {message: 'Invalid name, too many colons: "a:b:c"'}
+  );
+  t.assert.throws(
+    () => d.root.el('a:b'),
+    {message: 'Unknown prefix: "a"'}
+  );
+  t.assert.throws(
+    () => d.root.el('b', {'a:c': 'd'}),
+    {message: 'Unknown prefix: "a"'}
+  );
+  d.root.delete(bar);
+  t.assert.throws(() => d.root.delete(bar), {message: 'Node not found'});
 });
 
 test('pretty', t => {
