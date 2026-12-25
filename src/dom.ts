@@ -344,7 +344,7 @@ export abstract class ParentNode extends Node {
   public el(
     name: string | Pieces,
     attribs: AttributePair[] | AttributeObject = [],
-    ns?: NamespaceBinding[]
+    ns?: NamespaceBinding[] | NamespaceObject
   ): Element {
     if (typeof name === 'string') {
       name = toPieces(name, ns);
