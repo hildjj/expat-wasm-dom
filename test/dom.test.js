@@ -45,6 +45,13 @@ test('Element', t => {
   const baz = f.add(new dom.Element({local: 'baz', ns: 'boo'}));
   t.assert.equal(f.element({local: 'baz'}), baz);
   t.assert.equal(f.element({local: 'baz', ns: 'boo'}), baz);
+
+  const attns = f.el('baz', {}, {b: 'boo'});
+  t.assert.equal(attns.toString(), '<baz xmlns:b="boo"/>');
+  const att = attns.setAttribute('b:blu', 3);
+  t.assert.deepEqual(att.name, {local: 'blu', ns: 'boo', prefix: 'b'});
+  t.assert.equal(att.value, '3');
+  t.assert.throws(() => attns.setAttribute('c:unk', NaN), {message: 'Unknown prefix: "c"'});
 });
 
 test('escape', t => {
@@ -314,6 +321,14 @@ test('affordances', t => {
   );
   d.root.delete(bar);
   t.assert.throws(() => d.root.delete(bar), {message: 'Node not found'});
+});
+
+test('default namespace affordances', t => {
+  const d = new dom.Document();
+  d.el('foo', {}, {'': 'foo'}).el('bar', {boo: 'babs'});
+  t.assert.deepEqual(d.root.name, {local: 'foo', ns: 'foo'});
+  t.assert.deepEqual(d.root.children[0].name, {local: 'bar', ns: 'foo'});
+  t.assert.deepEqual(d.root.children[0].att[0].name, {local: 'boo'});
 });
 
 test('pretty', t => {

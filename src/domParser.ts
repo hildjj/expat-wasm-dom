@@ -1,6 +1,6 @@
 import * as dom from './dom.js';
+import {NS, type Stringable} from './ns.js';
 import type {Buffer} from 'node:buffer';
-import {NS} from './ns.js';
 import {XmlParser} from 'expat-wasm';
 import {assert} from '@cto.af/utils';
 
@@ -284,11 +284,11 @@ export class DomParser {
    */
   public static fromString(
     template: string[],
-    ...sub: {toString(): string}[]
+    ...sub: Stringable[]
   ): dom.Document | undefined;
   public static fromString(
     template: string[] | string,
-    ...sub: {toString(): string}[]
+    ...sub: Stringable[]
   ): dom.Document | undefined {
     if (typeof template === 'string') {
       return DomParser.parseFull(template);
