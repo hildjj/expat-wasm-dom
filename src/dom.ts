@@ -16,6 +16,7 @@ import {XPath, type XPathResult, type XPathResultItem} from './xpath.js';
 import type {InspectContext} from 'node:util';
 import {LineWrap} from '@cto.af/linewrap';
 import type {Model} from 'expat-wasm';
+import type {Stringable} from './ns.js';
 import {assert} from '@cto.af/utils';
 
 // See:
@@ -131,23 +132,29 @@ function toPieces(
   ns?: NamespaceBinding[] | NamespaceObject
 ): Pieces {
   const parts = name.split(':');
+
+  let ret: Pieces = {local: name};
   switch (parts.length) {
     case 1:
-      return {local: name};
+      break;
     case 2: {
       const [prefix, local] = parts;
-      if (ns) {
-        for (const n of pairs(ns)) {
-          if (n[0] === prefix) {
-            return {prefix, local, ns: n[1]};
-          }
-        }
-      }
-      return {prefix, local}; // Look up prefix later.
+      ret = {prefix, local};
+      break;
     }
     default:
       throw new Error(`Invalid name, too many colons: "${name}"`);
   }
+  const {prefix = ''} = ret;
+  if (ns) {
+    for (const [p, u] of pairs(ns)) {
+      if (p === prefix) {
+        ret.ns = u;
+        break;
+      }
+    }
+  }
+  return ret; // Look up prefix in parent chain later if we don't have ns yet.
 }
 
 function pairs<S, T>(
@@ -348,11 +355,11 @@ export abstract class ParentNode extends Node {
   ): Element {
     if (typeof name === 'string') {
       name = toPieces(name, ns);
-      if (name.prefix && !name.ns) {
+      if (!name.ns) {
         if (this instanceof Element) {
-          name.ns = this.uriForPrefix(name.prefix);
+          name.ns = this.uriForPrefix(name.prefix ?? '');
         }
-        if (!name.ns) {
+        if (name.prefix && !name.ns) {
           throw new Error(`Unknown prefix: "${name.prefix}"`);
         }
       }
@@ -360,6 +367,7 @@ export abstract class ParentNode extends Node {
     const asArray: AttributePair[] = pairs(attribs).map(([nm, value]) => {
       if (typeof nm === 'string') {
         nm = toPieces(nm, ns);
+        // Unprefixed attributes do not go into the namespace of the element.
         if (nm.prefix && !nm.ns) {
           if (this instanceof Element) {
             nm.ns = this.uriForPrefix(nm.prefix);
@@ -800,16 +808,25 @@ export class Element extends ParentNode {
    *   it as a local name in the global namespace.
    * @param value The value to set.
    * @returns The new/modified Attribute.
+   * @throws On invalid prefix in name.
    */
-  public setAttribute(name: string | Pieces, value: string): Attribute {
+  public setAttribute(name: string | Pieces, value: Stringable): Attribute {
     if (typeof name === 'string') {
-      name = {local: name};
+      name = toPieces(name);
+      if (name.prefix) {
+        const ns = this.uriForPrefix(name.prefix);
+        if (ns) {
+          name.ns = ns;
+        } else {
+          throw new Error(`Unknown prefix: "${name.prefix}"`);
+        }
+      }
     }
     let a = this.#attribute(name.local, name.ns);
     if (a) {
-      a.value = value;
+      a.value = String(value);
     } else {
-      a = new Attribute(name, value, this.document);
+      a = new Attribute(name, String(value), this.document);
       a.document = this.document;
       this.att.push(a);
     }

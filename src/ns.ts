@@ -11,3 +11,7 @@ export const NS = {
   RDF: 'http://www.w3.org/1999/02/%C2%B422-rdf-syntax-ns#',
   SVG: 'https://www.w3.org/2000/svg',
 };
+
+export interface Stringable {
+  toString(): string;
+}

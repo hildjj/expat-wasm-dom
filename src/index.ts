@@ -3,7 +3,7 @@ export type {Functor, OpFunction, XPathResult, XPathResultItem} from './xpath.js
 export type {MaybeStylized, MaybeStylizedSeparated, Separated} from './colors.js';
 
 export * as dom from './dom.js';
-export {NS} from './ns.js';
+export {NS, type Stringable} from './ns.js';
 export {XPath} from './xpath.js';
 
 import {DomParser} from './domParser.js';
